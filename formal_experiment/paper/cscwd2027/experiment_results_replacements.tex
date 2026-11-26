@@ -1,0 +1,179 @@
+% Target: 2027_CSCWD_LLM_SE (30).pdf. Apply each marked block in the
+% corresponding manuscript location. Keep the existing labels if they differ.
+% Before the E1-R19 rerun, the paper used the results saved under
+% formal_experiment/paper_experiments/02_estg150_table_I/,
+% 03_estg150_table_II_ablation/, 04_gdpr_table_III_and_fig3/, and
+% 05_german_modality_426/. The modality table uses the historical E1 run.
+% Table I and Table III use original Gold spans under the same evaluator.
+
+% BEGIN abstract_results
+On EStG-150, LLM-SE achieves an overall Micro-F1 of 0.729 across Actor, Action, Condition,
+Constraint, and Exception, compared with 0.678 for the Sun reconstruction. On the GDPR-based
+development benchmark, LLM-SE with the original GDPR extraction prompt achieves a checking
+F1 of 0.5281, compared with 0.4353 for Sun under the shared checker.
+% END abstract_results
+
+% IV-A. Replace the Datasets paragraph.
+% BEGIN datasets
+\textbf{Datasets.} EStG-150 contains English translations of 150 segments selected from 885
+candidates in the Austrian Income Tax Act~\cite{sun2024design}. An author verified and
+corrected the LLM-generated reference annotations. The separate German modality dataset uses
+a training/development/test split of 1,985/420/426 segments after excluding two records with
+conflicting labels. The GDPR-based development benchmark contains 33 requirements from 21
+articles and 115 simplified BPMN models. Its 115 process--requirement pairs yield 201
+scoring units, comprising 113 missing-action, 80 incorrect-actor, and 8 out-of-order units.
+Of these, 69 are violations and 132 are compliant. This benchmark was also used for
+threshold selection.
+% END datasets
+
+% IV-A. Replace both Model and Parameter Settings paragraphs.
+% BEGIN extraction_settings
+\textbf{Model and Parameter Settings.} LLM-SE uses DeepSeek-V4-Pro with temperature 0,
+top-$p$ 1.0, and a maximum of 4096 output tokens. EStG-150 uses the original semantic
+extraction prompt with the shared base layer and components E, S, and J (Section~III).
+German modality classification uses its original E1 22-shot prompt. GDPR checking uses Rule
+Records from the original GDPR extraction prompt. Templates are available from the
+corresponding author upon reasonable request.
+% END extraction_settings
+
+% BEGIN checker_settings
+For GDPR checking, LLM-SE and Sun share a checker and an MPNet-based similarity model. The
+original development calibration selected $\gamma=0.55$ and $\theta=0.45$ from a $9\times9$
+grid over 0.40--0.80 by maximizing the mean macro-F1 of the two methods. The Table~IV and
+Fig.~3 replay retains these thresholds. We use $\tau=0.8$ following~\cite{sun2024design}.
+The evaluation uses predefined process--requirement pairs, so their inclusion is independent
+of $\tau$. Winter uses its own checker with the GDPR prototype thresholds ($\gamma=0.4$,
+$\delta=0.8$) without additional tuning on this benchmark.
+% END checker_settings
+
+% Table I. Replace the tabular body and keep the caption and note.
+% BEGIN table_i
+\begin{tabular}{lcc}
+\hline
+\textbf{Element} & \textbf{Sun et al.} & \textbf{LLM-SE (Ours)} \\
+\hline
+Modality (Macro-F1) & 0.713 & \textbf{0.769} \\
+Actor & \textbf{0.804} & 0.722 \\
+Action & 0.855 & \textbf{0.880} \\
+Condition & 0.705 & \textbf{0.786} \\
+Constraint & 0.491 & \textbf{0.548} \\
+Exception & \textbf{0.815} & 0.696 \\
+\hline
+Overall (Micro-F1)\textsuperscript{$\ast$} & 0.678 & \textbf{0.729} \\
+\hline
+\end{tabular}
+% END table_i
+
+% Table II. Replace the tabular body and keep the caption.
+% BEGIN table_ii
+\begin{tabular}{lcc}
+\hline
+\textbf{Method} & \textbf{Macro-F1} & \textbf{Correct/426} \\
+\hline
+CFKW & 0.6657 & 287 \\
+CFRNN & 0.7734 & 369 \\
+CFCNN & 0.7646 & 373 \\
+Sun et al. & \textbf{0.8772} & \textbf{397} \\
+LLM-SE (Ours) & 0.8714 & 396 \\
+\hline
+\end{tabular}
+% END table_ii
+
+% Table III. Replace the tabular body and keep the caption.
+% BEGIN table_iii
+\begin{tabular}{cccc}
+\hline
+\textbf{E} & \textbf{S} & \textbf{J} & \textbf{Micro-F1} \\
+\hline
+$-$ & $-$ & $-$ & 0.6532 \\
+$-$ & $-$ & $+$ & 0.6389 \\
+$-$ & $+$ & $-$ & 0.7155 \\
+$-$ & $+$ & $+$ & 0.7212 \\
+$+$ & $-$ & $-$ & \textbf{0.7373} \\
+$+$ & $-$ & $+$ & 0.7342 \\
+$+$ & $+$ & $-$ & 0.7335 \\
+$+$ & $+$ & $+$ & 0.7280 \\
+\hline
+\end{tabular}
+% END table_iii
+
+% Table IV. The current four-decimal cells already match the restored results.
+% BEGIN table_iv
+\begin{tabular}{lccc}
+\hline
+\textbf{Method} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\hline
+Sun et al. & 0.3663 & 0.5362 & 0.4353 \\
+Winter et al. & \textbf{0.4634} & 0.5507 & 0.5033 \\
+LLM-SE (Ours) & 0.4312 & \textbf{0.6812} & \textbf{0.5281} \\
+\hline
+\end{tabular}
+% END table_iv
+
+% Fig. 3. Use fig3/fig3_sun_formula_replay.pdf from
+% 04_gdpr_table_III_and_fig3/. Keep the current figure caption and label.
+\includegraphics[width=\columnwidth]{fig3_sun_formula_replay.pdf}
+
+% IV-B. Replace Evaluation on Semantic Extraction and its German comparison.
+% BEGIN semantic_results
+\textbf{Evaluation on Semantic Extraction.} Table~I shows that LLM-SE improves overall
+Micro-F1 on EStG-150 from 0.678 to 0.729. LLM-SE scores higher on Modality, Action,
+Condition, and Constraint, and lower on Actor and Exception. Condition has the largest gain,
+from 0.705 to 0.786. Across the five span fields, LLM-SE has higher precision (0.8424 vs.\
+0.6435) and lower recall (0.6432 vs.\ 0.7160). Modality is reported separately using
+Macro-F1.
+% END semantic_results
+
+% BEGIN german_results
+On the 426-segment German modality test set, the original E1 prompt achieves a Macro-F1 of
+0.8714 (396/426 correct), slightly below the local Sun classifier (0.8772, 397/426), as
+shown in Table~II. E1 identifies 37 of 39 permissions, compared with 32 for Sun. For
+definitions, E1 identifies 158 of 177, compared with 165 for Sun. We read the first
+non-empty Modality label from each Rule Record and count a missing label as incorrect.
+Prompt development drew on errors observed on this test set, so these results are
+exploratory.
+% END german_results
+
+% IV-B. Replace Evaluation on Prompt Components.
+% BEGIN ablation_results
+\textbf{Evaluation on Prompt Components.} Table~III compares eight E/S/J configurations
+using five-field Micro-F1. With the other two components held fixed, adding E improves
+Micro-F1 in all four comparisons. Adding S raises Micro-F1 when E is absent and lowers it
+when E is present. Adding J raises Micro-F1 in one comparison and lowers it in three. E
+alone yields the highest observed Micro-F1 (0.7373), compared with 0.7280 for E/S/J.
+Tables~I and~III use separate saved predictions with the same reference annotations and
+scoring procedure. Each arm uses one saved output set, which limits conclusions about
+repeated-run rankings.
+% END ablation_results
+
+% IV-B. Replace both Evaluation on Compliance Checking paragraphs.
+% BEGIN sensitivity_results
+\textbf{Evaluation on Compliance Checking.} \textit{(1) Threshold Sensitivity.} Fig.~3 uses
+the same rule extractions as Table~IV. LLM-SE scores higher than the Sun reconstruction at
+all nine plotted threshold settings. With $\theta=0.45$, LLM-SE peaks at 0.5281 at
+$\gamma=0.55$, and Sun peaks at 0.4586 at $\gamma=0.45$. At Sun's peak, the F1 gap is 2.38
+percentage points, compared with 9.28 at the shared setting. With $\gamma=0.55$, Sun stays
+at 0.4353, and LLM-SE reaches 0.5281 at $\theta=0.45$, 0.55, and 0.65.
+% END sensitivity_results
+
+% BEGIN gdpr_results
+\textit{(2) Performance Comparison.} On the GDPR development benchmark (Table~IV), LLM-SE
+achieves higher F1 (0.5281 vs.\ 0.4353), precision, and recall than Sun under the shared
+checker. LLM-SE detects 47 of 69 violations with 62 false positives. Sun detects 37 with 64
+false positives. Compared with the Winter reconstruction, LLM-SE scores 2.48 percentage
+points higher in F1 (0.5281 vs.\ 0.5033), with higher recall and lower precision. Winter
+uses its own checker and prototype thresholds, so this comparison concerns the complete
+pipelines. Only eight units cover out-of-order violations. Threshold selection on this
+development benchmark limits conclusions about performance on independent data.
+% END gdpr_results
+
+% V. Replace the second paragraph beginning "On the EStG-150 dataset".
+% BEGIN conclusion_results
+On EStG-150, LLM-SE improves the five-field overall Micro-F1 from 0.678 to 0.729 over the
+Sun reconstruction. Worked examples raise Micro-F1 in all four matched ablations. The
+effects of semantic and formatting instructions depend on the configuration. On the GDPR
+development benchmark, the original GDPR prompt yields a checking F1 of 0.5281, compared
+with 0.4353 for the Sun reconstruction under the shared checker and 0.5033 for the Winter
+reconstruction under its own settings. Future work will refine rule--process matching and
+evaluate LLM-SE on independent datasets.
+% END conclusion_results
