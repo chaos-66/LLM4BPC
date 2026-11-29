@@ -6979,3 +6979,21 @@
 - 仍存在 blocker：无
 - 备注：此前7个相关测试文件100项均通过，生产实现未再修改。提交前发现4份旧兼容文本的Git blob与Windows工作区换行不同；归档测试只对ZIP原始字节执行已记录SHA-256校验，并确认兼容源路径存在，避免将Git换行转换误判为归档损坏。原98份prompt字节仍与任务开始时快照完全一致，主版本及所有八臂继续按冻结原始SHA-256校验。仅复核本次调整的5项归档/默认请求检查，不重复其余95项、不跑全量。
 - 机器实验事件：`docs/EXPERIMENT_EVENTS.jsonl`
+
+## 2026-11-29T18:45:32.182182+00:00 - PW8 / GDPR33-FIG3-V1：用最新完整组111同步阈值图与Table II
+
+- 事件类型：实验运行（`experiment_run`）
+- 实验：run_id=gdpr33_fig3_v6_111_v1；阶段=stage3；方法=direct_llm,sun_rule_only；状态=成功（`succeeded`）
+- 实际运行命令：`.tmp/mpnet_venv/Scripts/python.exe -B -X utf8 formal_experiment/scripts/build_gdpr33_fig3_v1.py`
+- manifest：outputs/reports/gdpr33_fig3_v6_111_v1/manifest.json
+- 结果摘要：默认点111 F1=0.520710、Sun=0.435294，与当前表II及已存下游评价精确一致；九组配置下111均高于Sun；零新API。
+- 命令：`python formal_experiment/scripts/record_change.py`
+- 完整性通过：是；正式实验就绪：是
+- 测试：5 passed in 0.28s
+- 测试范围：相关测试（非全量）
+- 测试证据：本次新运行（`fresh_run`）
+- Git：`7b19d4aff51f40bb076d74fac42436a602cf7563`；相关未提交路径：117 个
+- Gold：仅完整性检查读取（`audit_read_only`）；LLM/API：未调用（`not_called`）；产物：新建且未覆盖（`created_no_overwrite`）
+- 仍存在 blocker：无
+- 备注：仅对保存的111预测重算原图九组阈值，不重抽取、不调参。18个评价独立计数通过，Sun曲线与冻结修正版一致。默认批量runner新增显式图形分支，旧manifest保持原字节；图、CSV、状态与替换LaTeX另存。相关测试，非全量。
+- 机器实验事件：`docs/EXPERIMENT_EVENTS.jsonl`

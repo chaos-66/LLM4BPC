@@ -1,7 +1,7 @@
 # 项目逐文件目录
 
 **生成日期**：2026-11-30
-**收录文件**：4735 个（不含 `_retired/`、Git-ignored 本地产物、`.env` 与可再生缓存）
+**收录文件**：4745 个（不含 `_retired/`、Git-ignored 本地产物、`.env` 与可再生缓存）
 **生成命令**：`python formal_experiment/scripts/generate_file_catalog.py`
 
 本文件只收录活动项目文件；归档仅在明确追溯时查阅，不进入默认目录。
@@ -3100,6 +3100,14 @@ Prompt 主入口见 `prompts/README.md`；`prompts/registry.json` 登记的历�
 | `outputs/reports/g04_main_view_decision_dry_run.md` | 活动 | 说明、规范或研究文档 |
 | `outputs/reports/g0_7_barrientos_adapter_registry_dry_run.json` | 活动 | 机器可读配置、数据、事件或产物 |
 | `outputs/reports/g0_7_barrientos_adapter_registry_dry_run.md` | 活动 | 说明、规范或研究文档 |
+| `outputs/reports/gdpr33_fig3_v6_111_v1/README.md` | 活动 | 所在目录的入口说明 |
+| `outputs/reports/gdpr33_fig3_v6_111_v1/fig3.csv` | 活动 | 项目文件 |
+| `outputs/reports/gdpr33_fig3_v6_111_v1/fig3.pdf` | 活动 | 项目文件 |
+| `outputs/reports/gdpr33_fig3_v6_111_v1/fig3.png` | 活动 | 项目文件 |
+| `outputs/reports/gdpr33_fig3_v6_111_v1/figure_manifest.json` | 活动 | 机器可读配置、数据、事件或产物 |
+| `outputs/reports/gdpr33_fig3_v6_111_v1/manifest.json` | 活动 | 机器可读配置、数据、事件或产物 |
+| `outputs/reports/gdpr33_fig3_v6_111_v1/predictions.json` | 活动 | 机器可读配置、数据、事件或产物 |
+| `outputs/reports/gdpr33_fig3_v6_111_v1/replacement.tex` | 活动 | 项目文件 |
 | `outputs/reports/gdpr7_direct_llm_preflight_v1.json` | 活动 | 机器可读配置、数据、事件或产物 |
 | `outputs/reports/gdpr7_direct_llm_preflight_v2.json` | 活动 | 机器可读配置、数据、事件或产物 |
 | `outputs/reports/gdpr7_direct_llm_preflight_v2_binding_update.json` | 活动 | 机器可读配置、数据、事件或产物 |
@@ -3996,6 +4004,7 @@ Prompt 主入口见 `prompts/README.md`；`prompts/registry.json` 登记的历�
 | `scripts/build_formal_coarse_view_v1.py` | 活动 | Python 实现、脚本或测试 |
 | `scripts/build_formal_gold_authorization_packet.py` | 活动 | Python 实现、脚本或测试 |
 | `scripts/build_formal_gold_authorization_packet_v2.py` | 活动 | Python 实现、脚本或测试 |
+| `scripts/build_gdpr33_fig3_v1.py` | 活动 | Python 实现、脚本或测试 |
 | `scripts/build_gdpr7_ai_prefill_v1.py` | 活动 | Python 实现、脚本或测试 |
 | `scripts/build_gdpr7_direct_llm_authorization_event_v1.py` | 活动 | Python 实现、脚本或测试 |
 | `scripts/build_gdpr7_direct_llm_preflight_v1.py` | 活动 | Python 实现、脚本或测试 |
@@ -4637,6 +4646,7 @@ Prompt 主入口见 `prompts/README.md`；`prompts/registry.json` 登记的历�
 | `tests/test_g04_and_b0_formal_arm.py` | 活动 | Python 实现、脚本或测试 |
 | `tests/test_g05_complexity_candidate_draft_v1.py` | 活动 | Python 实现、脚本或测试 |
 | `tests/test_g07_barrientos_adapter_contract.py` | 活动 | Python 实现、脚本或测试 |
+| `tests/test_gdpr33_fig3_v1.py` | 活动 | Python 实现、脚本或测试 |
 | `tests/test_gdpr7_confirmed_prefill_v1.py` | 活动 | Python 实现、脚本或测试 |
 | `tests/test_gdpr7_direct_llm_authorization_builder_v1.py` | 活动 | Python 实现、脚本或测试 |
 | `tests/test_gdpr7_direct_llm_executor_v1.py` | 活动 | Python 实现、脚本或测试 |

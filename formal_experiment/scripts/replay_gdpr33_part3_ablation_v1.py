@@ -48,7 +48,7 @@ def arm_records(rows, sources, original):
     return records
 
 
-def main(output_path):
+def main(output_path, *, figure_dir=None):
     started = time.perf_counter()
     started_utc = datetime.now(timezone.utc).isoformat()
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
@@ -147,6 +147,16 @@ def main(output_path):
         texts.update(row["object"] for row in model.business_objects)
     print("Inputs verified. Computing local embeddings for the fixed paper checker.", flush=True)
     backend.embed(sorted({normalize_text_v2(checker.scorer._lemma(text)) for text in texts if text}))
+
+    if figure_dir is not None:
+        from build_gdpr33_fig3_v1 import replay_figure
+        replay_figure(figure_dir, checker=checker, evaluator=evaluator,
+                      rules={"Sun": rules["Sun"], "111": rules["111"]}, models=models,
+                      targets=targets, reference=reference, input_hashes=input_hashes,
+                      started_utc=started_utc, started=started,
+                      runtime={"torch": torch.__version__, "spacy": spacy.__version__,
+                               "spacy_model": nlp.meta["version"]})
+        return
 
     table = paper.read(base / "table_III.json")["methods"]
     scores = {}

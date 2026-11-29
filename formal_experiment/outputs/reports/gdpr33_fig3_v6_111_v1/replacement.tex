@@ -1,0 +1,19 @@
+% Fig. 3 for the full LLM-SE configuration (E/S/J = 111).
+% Upload fig3.pdf from this directory. Keep the existing caption and label.
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{fig3.pdf}
+    \caption{Threshold sensitivity of compliance checking.}
+    \label{fig:threshold_sensitivity}
+\end{figure}
+
+\textbf{Threshold Sensitivity.}
+As shown in Fig.~\ref{fig:threshold_sensitivity}, LLM-SE achieves higher F1 than
+the local reconstruction of Sun et al. across all nine evaluated threshold
+combinations. With $\theta=0.45$, LLM-SE reaches its highest plotted F1 of
+0.5207 at $\gamma=0.55$, while Sun reaches 0.4586 at $\gamma=0.45$.
+With $\gamma=0.55$, LLM-SE reaches 0.5207 at $\theta=0.45$, $0.55$, and $0.65$,
+while Sun remains at 0.4353 across the tested values. The point
+$(\gamma,\theta)=(0.55,0.45)$ uses the same full-prompt extraction results and
+evaluation units as Table~II. These observations describe the GDPR development
+benchmark and the tested threshold settings.
