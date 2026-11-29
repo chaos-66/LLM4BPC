@@ -1,0 +1,81 @@
+{
+  "run_id": "gdpr33_v6_prompt_ablation_v1",
+  "status": "offline_ready_waiting_for_authorization",
+  "real_api_calls": 0,
+  "dataset": "GDPR-33 user-reviewed Part 2 development set",
+  "samples_per_arm": 33,
+  "fresh_calls_per_cell": 33,
+  "max_calls": 264,
+  "provider_model": "deepseek-v4-pro",
+  "documented_release": "DeepSeek-V4-Pro-0813",
+  "endpoint": "https://api.deepseek.com",
+  "off_peak_only": true,
+  "retry": 0,
+  "sampling": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 4096,
+    "thinking": "disabled",
+    "stream": false
+  },
+  "factor_meaning": {
+    "E": "semantic examples vs structural key/type template",
+    "J": "JSON/output contract intro + rules 1-5",
+    "S": "semantic interpretation rules 9-19 and 25-27"
+  },
+  "prompt_sha256_by_arm": {
+    "000": "e1fb9a2ac23c052a3ea521de5a6d4bad089fea1bafba405c7805deb78764a1ad",
+    "001": "ad1546b151263ea6442216d9911fc2171a2d792d2e3bea86353b1c6b0073c919",
+    "010": "5d60ca07be80dbcfa717c995f335884ecced97ec31985edfd10a1d6477511d36",
+    "011": "261d7b23e015c9faa3bcb75ad49c440dfdd96c00567fb498edeed939f364f072",
+    "100": "f6b176191fd31f2d77cb876aef2a9008d186ae7db084aed4c0afd49a3d413942",
+    "101": "fa5e9f0043809428b8034a08cb58ff0e98a7e5b69c5be99f88286724217f0aa3",
+    "110": "0b7b93ad30e3d72f20fb809b48fdda694a2242233f203234a3f5d8dc91ab5da7",
+    "111": "3aa64877cd4c4dae9f13cb40d102c3c9b04cc9bee5d478c34ad04621c0ede895"
+  },
+  "prompt_manifest_sha256": "2bab59855058ed2e63f772f41be8766af15923e7704ee3df7a4a733706d8a076",
+  "requirements_sha256": "263ac8bb7b2630d82e6ebfdca60c16efd367e8e0171317fd00a015263e617eef",
+  "native_id_source_sha256": "ef4f6c518e323c231ee41affe0c1a2ce130c6cd9f7e52ca938491116867291ae",
+  "local_reference_projection_sha256": "cc09bb0bb98f4fbc3d946aedf4a89534ba7417e967a48d6349a6b25890cb4deb",
+  "requests_sha256": "b651da87efab36afd81cdd3b4e6174c4f4ee3dca21fba694017ecdb9f823ad78",
+  "code_lf_sha256": {
+    "configs/schemas/stage2_prediction.schema.json": "d94941c1f7ea90f768d7244bdb72ac3c588b727e0f1fcb4e4732ef8b239259ea",
+    "scripts/run_gdpr33_v6_prompt_ablation_v1.py": "f2fcf957e27f3e71c24c376158d4fe6a5062f07cc63f45bf7024d3c82fda7823",
+    "scripts/run_v6_factorial_ablation_v1.py": "f3d0bceba86c9fb45e6f3a1709f7e7df65690021ca7311a6a541cc26ae1115cc",
+    "scripts/run_stage3_d1_v4_r1.py": "ebfed5e7391dba6a97f3007b76b95a714fb40f05d7db06c7470a4b89f205d3cb",
+    "scripts/run_sun_modality_fewshot_v1.py": "8834b4377c8c547c8974956a710f762299754e70a51aabdfa1bf4f7006c44ee0",
+    "scripts/run_sun_modality_boundary_v1.py": "b0dc7592fcb8339860584261eacf55488447745ee34664781e989a740be4c647",
+    "scripts/score_gdpr33_part2_v1.py": "424c631266112f556592b877577b496c2a3592b7ca758d802abab86c872d3479",
+    "scripts/score_gdpr33_part2_six_field_f1_v2.py": "6945a9dca5336fbfbc1649a0a096861750028aa5b4a7fcab8e9beb4867f0422d",
+    "src/bpc_hybrid/prompt_loader.py": "8a2bce2f88a65e6b6a1b3e58c4dc7c52af9372e8d7b227146c87b7c5765e9572",
+    "src/bpc_hybrid/modality_benchmark/boundary.py": "2e8a14bd56595a5872f3447036e76b0f64696cddbc90285d8005c2a651568348",
+    "src/bpc_hybrid/modality_benchmark/llm_se.py": "173fe63a008b5ccf8243064af789036a72b6389509a5d1d51129e223037b769e",
+    "src/bpc_hybrid/llm_client.py": "a48213c69b4c2e244d8d4b0706d8cc22d09208f9b1632abe7d10a9988c8b2ccb",
+    "src/bpc_hybrid/h1_transport.py": "5e54a41fa48c01377295b2ac6422e27852a40dc4fbd5cb7df90d6651ddfe8be9",
+    "src/bpc_hybrid/llm_config.py": "6aa49e63f7b37f0997bdcedcb3074eca854c4f49b6320e8fb1925dbfb60bbbed",
+    "src/bpc_hybrid/d1_schema_adapter.py": "457d01cfcc663e8594a163db603c2e1d31cbffce4523d3ed7cdfaf16328edbf3",
+    "src/bpc_hybrid/d1_span_canonicalizer.py": "1d824c7c2be5f68486eb87cd839037eb0fb90f9604000e37ecf2428425f13515",
+    "src/bpc_hybrid/stage2_canonical.py": "39bd93ef30f5744fc977a382ecd484d4802fc8074aec312034625e0398fd4e70",
+    "src/bpc_hybrid/formal_stage2_evaluation.py": "28be155401ff44479771c0c1901e170c3064e076b36f24cfc094f257ab87b3a0",
+    "src/bpc_hybrid/sep_c3_primary_evaluation.py": "5c5db1b951d86120c93ce2f1fcf0a7612b6f8d440477ff78671c7022c8668f53",
+    "src/bpc_hybrid/stage2_sun_literal_overlap.py": "a6df234611ef63ab9d47a3d5e886c3a711ccce8c6e5d8e164e42826bef978de7"
+  },
+  "primary_metric": "equal_weight_six_field_f1",
+  "secondary_metrics": [
+    "five_field_micro_f1",
+    "first_label_four_class_macro_f1"
+  ],
+  "failure_policy": "Unusable model outputs count as empty; request or billing errors stop dispatch.",
+  "pricing_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "pricing_checked_beijing_date": "2026-11-30",
+  "off_peak_cny_per_million": {
+    "input_cache_hit": 0.15,
+    "input_cache_miss": 4.5,
+    "output": 13.5
+  },
+  "estimated_input_tokens": 953251,
+  "max_output_tokens_total": 1081344,
+  "estimated_no_cache_cny_at_max_output": 18.887774,
+  "all_requests_conservative_reservation_cny": 28.693062,
+  "proposed_cny_cap": 29
+}
