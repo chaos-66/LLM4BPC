@@ -25,10 +25,12 @@
 主指标为 GDPR-33 六字段等权 F1，报告各字段、五字段原始字符跨度重叠 Micro-F1、
 首情态四分类 Macro-F1 和每组失败数。每组只运行一次，结果属于该开发集。
 
-执行前须收到绑定此预检的新授权，允许将法规原文、样本 ID 和提示词发送到
-DeepSeek 官方 API。拟仅在北京时间空闲时段运行，使用 `deepseek-v4-pro`，
-264 次上限、零重试、人民币 29 元硬上限。判定完成以八组 33 条请求均可核账、
-各组保留完整评价分母、运行清单和实验事件已记录为准。
+用户授权后于北京时间 00:39–00:43 在 DeepSeek 官方 API 空闲时段完成 264 次
+`deepseek-v4-pro` 请求，零重试，实计 ¥4.736249，低于 ¥29 上限。八组均以 33 条
+计算，100 组有一条输出未通过规范校验，按空预测计分。六字段等权 F1 最高为
+011（0.8916），五字段 Micro-F1 最高为 101（0.8864）。
+[P/R/F1 明细](../outputs/reports/gdpr33_v6_prompt_ablation_v1_prf.md) ·
+[运行清单](../outputs/reports/gdpr33_v6_prompt_ablation_v1_manifest.json) ·
 [离线预检](../outputs/reports/gdpr33_v6_prompt_ablation_v1_preflight.json)。
 
 ## 统一 E1 第 19 例后重跑论文实验（2026-11-12）

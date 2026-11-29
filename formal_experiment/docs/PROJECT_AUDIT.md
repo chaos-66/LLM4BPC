@@ -16,11 +16,11 @@ Sun 指 Sun et al. (2024) 的本地独立重建，历史名称 Rules-Only 对应
 
 ## GDPR-33 原版 v6 E/S/J Prompt 消融（2026-11-30）
 
-**离线准备完成，等待用户授权。** GDPR-33 的 33 条输入、人工确认参考投影和 Table II
-原版 v6 八组提示词均已核验。已离线渲染 264 个请求，真实调用为 0，尚无消融分数。
-拟使用 DeepSeek 官方 API，只在北京时间空闲时段执行，264 次上限、零重试、硬上限 ¥29。
-取得授权后将用户原话与预检哈希绑定至该批次的独立授权文件。
-[离线预检](../outputs/reports/gdpr33_v6_prompt_ablation_v1_preflight.json)。
+**开发集消融完成。** 264 次请求均已结算，零重试，费用 ¥4.736249。八组各评估 33 条，
+100 组一条输出未通过规范校验并以空预测纳入分母。六字段等权 F1 最高为 011（0.8916），
+五字段 Micro-F1 最高为 101（0.8864）。汇总与六字段各自的 P、R、F1 已逐组复算。
+[结果表](../outputs/reports/gdpr33_v6_prompt_ablation_v1_prf.md) ·
+[运行清单](../outputs/reports/gdpr33_v6_prompt_ablation_v1_manifest.json)。
 
 ## 统一 E1 第 19 例后重跑论文实验（2026-11-12）
 

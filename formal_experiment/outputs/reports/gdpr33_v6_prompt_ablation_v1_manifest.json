@@ -1,0 +1,221 @@
+{
+  "run_id": "gdpr33_v6_prompt_ablation_v1",
+  "status": "completed_development_run",
+  "preflight_sha256": "b6af71c225f865a9e3435eaf4d4798340c52a93658fe39907a68106517af1788",
+  "authorization_sha256": "4264e7315179806a384c9cd98499f8cf1a045112722a42c5803147ffa3cab75e",
+  "real_api_calls": 264,
+  "retry": 0,
+  "cost_cny": 4.7362485,
+  "journal_sha256": "58a6e49d56080a2b99a03f8cc66a2530fcfa00440a87a5b4c7857edf200e9018",
+  "canonical_predictions_sha256": "02462d5f8afa2978f991bd8be395e2e59018801975a0583a03af6324eca5b4ba",
+  "arms": {
+    "000": {
+      "field_f1": {
+        "modality": 0.8787878787878788,
+        "actor": 0.7032967032967032,
+        "action": 0.8932038834951457,
+        "condition": 0.8198952879581152,
+        "constraint": 0.6374501992031872,
+        "exception": 0.9090909090909091
+      },
+      "overall_f1": 0.8069541436386565,
+      "sample_count": 33,
+      "failed_count": 0,
+      "five_field_micro": {
+        "ground_truth": 146,
+        "extracted": 171,
+        "matched_predictions": 125,
+        "matched_ground_truth": 123,
+        "misclassified": 46,
+        "missed": 23,
+        "precision": 0.7309941520467836,
+        "recall": 0.8424657534246576,
+        "f1": 0.7827813558027645
+      },
+      "first_label_four_class_macro_f1": 0.23387096774193547,
+      "overall_delta_vs_111": -0.03978863135274402
+    },
+    "001": {
+      "field_f1": {
+        "modality": 0.8787878787878788,
+        "actor": 0.6530612244897959,
+        "action": 0.903954802259887,
+        "condition": 0.8320493066255777,
+        "constraint": 0.587515299877601,
+        "exception": 0.8333333333333334
+      },
+      "overall_f1": 0.7814503075623456,
+      "sample_count": 33,
+      "failed_count": 0,
+      "five_field_micro": {
+        "ground_truth": 146,
+        "extracted": 183,
+        "matched_predictions": 127,
+        "matched_ground_truth": 123,
+        "misclassified": 56,
+        "missed": 23,
+        "precision": 0.6939890710382514,
+        "recall": 0.8424657534246576,
+        "f1": 0.7610533239141556
+      },
+      "first_label_four_class_macro_f1": 0.23387096774193547,
+      "overall_delta_vs_111": -0.06529246742905492
+    },
+    "010": {
+      "field_f1": {
+        "modality": 0.8888888888888888,
+        "actor": 0.8876957494407159,
+        "action": 0.9659714599341382,
+        "condition": 0.9490245437382,
+        "constraint": 0.7249999999999999,
+        "exception": 0.9090909090909091
+      },
+      "overall_f1": 0.8876119251821419,
+      "sample_count": 33,
+      "failed_count": 0,
+      "five_field_micro": {
+        "ground_truth": 146,
+        "extracted": 161,
+        "matched_predictions": 135,
+        "matched_ground_truth": 135,
+        "misclassified": 26,
+        "missed": 11,
+        "precision": 0.8385093167701864,
+        "recall": 0.9246575342465754,
+        "f1": 0.8794788273615636
+      },
+      "first_label_four_class_macro_f1": 0.3377049180327869,
+      "overall_delta_vs_111": 0.04086915019074144
+    },
+    "011": {
+      "field_f1": {
+        "modality": 0.9191919191919192,
+        "actor": 0.8781704781704782,
+        "action": 0.9782608695652174,
+        "condition": 0.9490245437382,
+        "constraint": 0.7160493827160493,
+        "exception": 0.9090909090909091
+      },
+      "overall_f1": 0.8916313504121289,
+      "sample_count": 33,
+      "failed_count": 0,
+      "five_field_micro": {
+        "ground_truth": 146,
+        "extracted": 166,
+        "matched_predictions": 137,
+        "matched_ground_truth": 137,
+        "misclassified": 29,
+        "missed": 9,
+        "precision": 0.8253012048192772,
+        "recall": 0.9383561643835616,
+        "f1": 0.8782051282051282
+      },
+      "first_label_four_class_macro_f1": 0.4083333333333333,
+      "overall_delta_vs_111": 0.04488857542072844
+    },
+    "100": {
+      "field_f1": {
+        "modality": 0.8585858585858586,
+        "actor": 0.888888888888889,
+        "action": 0.9547631718999467,
+        "condition": 0.9140148950575492,
+        "constraint": 0.6865671641791045,
+        "exception": 0.7692307692307692
+      },
+      "overall_f1": 0.8453417913070195,
+      "sample_count": 33,
+      "failed_count": 1,
+      "five_field_micro": {
+        "ground_truth": 146,
+        "extracted": 152,
+        "matched_predictions": 131,
+        "matched_ground_truth": 126,
+        "misclassified": 21,
+        "missed": 20,
+        "precision": 0.8618421052631579,
+        "recall": 0.863013698630137,
+        "f1": 0.8624275040493234
+      },
+      "first_label_four_class_macro_f1": 0.23770491803278687,
+      "overall_delta_vs_111": -0.0014009836843810186
+    },
+    "101": {
+      "field_f1": {
+        "modality": 0.8787878787878788,
+        "actor": 0.8571428571428571,
+        "action": 0.9894736842105264,
+        "condition": 0.9314703925482368,
+        "constraint": 0.7655696202531646,
+        "exception": 0.8333333333333334
+      },
+      "overall_f1": 0.8759629610459995,
+      "sample_count": 33,
+      "failed_count": 0,
+      "five_field_micro": {
+        "ground_truth": 146,
+        "extracted": 161,
+        "matched_predictions": 138,
+        "matched_ground_truth": 134,
+        "misclassified": 23,
+        "missed": 12,
+        "precision": 0.8571428571428571,
+        "recall": 0.9178082191780822,
+        "f1": 0.8864388092613009
+      },
+      "first_label_four_class_macro_f1": 0.23387096774193547,
+      "overall_delta_vs_111": 0.029220186054598973
+    },
+    "110": {
+      "field_f1": {
+        "modality": 0.8787878787878788,
+        "actor": 0.9142857142857143,
+        "action": 0.965478529329217,
+        "condition": 0.9144350097975179,
+        "constraint": 0.6753246753246753,
+        "exception": 0.7692307692307692
+      },
+      "overall_f1": 0.8529237627926287,
+      "sample_count": 33,
+      "failed_count": 0,
+      "five_field_micro": {
+        "ground_truth": 146,
+        "extracted": 158,
+        "matched_predictions": 131,
+        "matched_ground_truth": 131,
+        "misclassified": 27,
+        "missed": 15,
+        "precision": 0.8291139240506329,
+        "recall": 0.8972602739726028,
+        "f1": 0.8618421052631579
+      },
+      "first_label_four_class_macro_f1": 0.23387096774193547,
+      "overall_delta_vs_111": 0.0061809878012282216
+    },
+    "111": {
+      "field_f1": {
+        "modality": 0.8787878787878788,
+        "actor": 0.9014084507042254,
+        "action": 0.9528795811518325,
+        "condition": 0.8962655601659751,
+        "constraint": 0.6818844099077224,
+        "exception": 0.7692307692307692
+      },
+      "overall_f1": 0.8467427749914005,
+      "sample_count": 33,
+      "failed_count": 0,
+      "five_field_micro": {
+        "ground_truth": 146,
+        "extracted": 158,
+        "matched_predictions": 130,
+        "matched_ground_truth": 129,
+        "misclassified": 28,
+        "missed": 17,
+        "precision": 0.8227848101265823,
+        "recall": 0.8835616438356164,
+        "f1": 0.8520908490422234
+      },
+      "first_label_four_class_macro_f1": 0.23387096774193547,
+      "overall_delta_vs_111": 0.0
+    }
+  }
+}
