@@ -1,0 +1,45 @@
+{
+  "local_event_sha256": "92b506aa86256a63fd7e6dfd70509324d90864da8ab8c315e509ed05bf6cba50",
+  "workspace_changed_path_count": 106,
+  "event": {
+    "blocker_codes": [],
+    "command": "python formal_experiment/scripts/record_change.py",
+    "event_type": "milestone",
+    "final_experiment_ready": true,
+    "git_commit": "14dc4716c7490474e3ead5aa9ec084d01fd4001f",
+    "git_dirty": true,
+    "integrity_pass": true,
+    "notes": "本批次已取得用户授权并核对预检哈希，批准 DeepSeek 官方 API 空闲时段至多 264 次、零重试、人民币 29 元。授权资产：configs/authorization/gdpr33_v6_prompt_ablation_v1.json。实际发起和费用由运行事件单独记录。",
+    "purpose": "Part 2 GDPR-33 原版 v6 消融获执行授权",
+    "safety": {
+      "artifacts": "created_no_overwrite",
+      "gold": "audit_read_only",
+      "llm_api": "not_called"
+    },
+    "schema_version": "1.0",
+    "test_command": [
+      "D:\\environment\\Python\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp",
+      "D:\\Paper\\experiment\\LLM4BPC\\formal_experiment\\.tmp\\record-focused-anz7sqdq\\pytest",
+      "tests/test_gdpr33_v6_prompt_ablation_v1.py::test_missing_or_mismatched_authorization_refuses_before_credentials"
+    ],
+    "test_returncode": 0,
+    "test_scope": "focused",
+    "test_source": "fresh_run",
+    "test_summary": "1 passed in 3.77s",
+    "test_targets": [
+      "tests/test_gdpr33_v6_prompt_ablation_v1.py::test_missing_or_mismatched_authorization_refuses_before_credentials"
+    ],
+    "timestamp_utc": "2026-11-29T16:38:41.994047+00:00",
+    "warning_codes": [
+      "sun_original_code_unavailable",
+      "review_aids_zh_not_generated",
+      "estg_reconstruction_development_only"
+    ]
+  }
+}
