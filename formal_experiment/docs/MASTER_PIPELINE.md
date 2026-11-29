@@ -33,6 +33,13 @@
 [运行清单](../outputs/reports/gdpr33_v6_prompt_ablation_v1_manifest.json) ·
 [离线预检](../outputs/reports/gdpr33_v6_prompt_ablation_v1_preflight.json)。
 
+同日完成下游回放。将八组已保存预测逐一转成 Rule Record，使用原表固定阈值、
+115 个 BPMN 案例和同一 201 个违规评分单元。Sun 与原 prompt 重新检查，Winter
+原生预测重评，三行均逐单元核对。原 prompt 的 Part 3 F1 为 0.5281，八组中
+111 最高（0.5207），Part 2 六字段最高的 011 在 Part 3 为 0.5031。
+零新 API 调用。此结果为开发集对照，论文 Table IV 继续使用原 prompt 的冻结结果。
+[下游运行清单](../outputs/reports/gdpr33_part3_ablation_replay_v1_manifest.json)。
+
 ## 统一 E1 第 19 例后重跑论文实验（2026-11-12）
 
 已完成。在原 E1 中仅用同标签训练样本替换第 19 例。EStG、GDPR 和德语测试的完整配置共用同一提示词。表 II 的各组仍按 E/S/J 设计关闭对应模块。八组试发通过数据绑定检查，1,359 次新请求全部结算，按用量计费 ¥28.666415。已保存表 I–III、图 3 及德语 426 条主结果，另列剔除两个既有近似样本后的 424 条敏感性结果。

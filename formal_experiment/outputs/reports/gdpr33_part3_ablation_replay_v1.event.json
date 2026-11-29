@@ -1,0 +1,60 @@
+{
+  "local_event_lf_sha256": "eef5d27b1cbd35198420a596f8c71a43a8f2dbb54e66e620882ff6c0d320a488",
+  "workspace_changed_path_count": 109,
+  "event": {
+    "blocker_codes": [],
+    "command": "python formal_experiment/scripts/record_change.py",
+    "event_type": "experiment_run",
+    "experiment": {
+      "manifests": [
+        "outputs/reports/gdpr33_part3_ablation_replay_v1_manifest.json"
+      ],
+      "method": "direct_llm, sun_rule_only, winter",
+      "result_summary": "原 prompt 0.528090，Sun 0.435294，Winter 0.503311；111 0.520710 为新批最高，011 0.503067。全部组 201 单元，零新 API。",
+      "run_command": ".tmp/mpnet_venv/Scripts/python.exe -B -X utf8 formal_experiment/scripts/replay_gdpr33_part3_ablation_v1.py",
+      "run_id": "gdpr33_part3_ablation_replay_v1",
+      "stage": "stage3",
+      "status": "succeeded"
+    },
+    "final_experiment_ready": true,
+    "git_commit": "acbeba66a524f1bce0925a28fdb8465cce459e82",
+    "git_dirty": true,
+    "integrity_pass": true,
+    "notes": "固定论文 Table IV 的 33 条要求、115 个案例、阈值和 201 个评分单元。Sun 和原 prompt 检查重跑，Winter 原生输出重评。八组继承 2026-11-30 封存的 Part 2 预测，100 的失败样本保留。三条历史基线通过逐单元与聚合一致性校验。",
+    "purpose": "Part 3 GDPR-33 固定论文口径回放 v6 消融",
+    "safety": {
+      "artifacts": "created_no_overwrite",
+      "gold": "audit_read_only",
+      "llm_api": "not_called"
+    },
+    "schema_version": "1.0",
+    "test_command": [
+      "D:\\environment\\Python\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp",
+      "D:\\Paper\\experiment\\LLM4BPC\\formal_experiment\\.tmp\\record-focused-mipt9jlv\\pytest",
+      "tests/test_stage3_table3_v2.py::test_empty_or_failed_relations_are_unknown_not_compliant",
+      "tests/test_stage3_table3_v2.py::test_evaluator_counts_unknown_as_miss_and_not_tn",
+      "tests/test_gdpr33_v6_prompt_ablation_v1.py::test_failed_output_keeps_denominator_and_scores_as_empty"
+    ],
+    "test_returncode": 0,
+    "test_scope": "focused",
+    "test_source": "fresh_run",
+    "test_summary": "3 passed in 3.91s",
+    "test_targets": [
+      "tests/test_stage3_table3_v2.py::test_empty_or_failed_relations_are_unknown_not_compliant",
+      "tests/test_stage3_table3_v2.py::test_evaluator_counts_unknown_as_miss_and_not_tn",
+      "tests/test_gdpr33_v6_prompt_ablation_v1.py::test_failed_output_keeps_denominator_and_scores_as_empty"
+    ],
+    "timestamp_utc": "2026-11-29T17:00:43.637227+00:00",
+    "warning_codes": [
+      "sun_original_code_unavailable",
+      "review_aids_zh_not_generated",
+      "estg_reconstruction_development_only"
+    ]
+  }
+}

@@ -22,6 +22,11 @@ Sun 指 Sun et al. (2024) 的本地独立重建，历史名称 Rules-Only 对应
 [结果表](../outputs/reports/gdpr33_v6_prompt_ablation_v1_prf.md) ·
 [运行清单](../outputs/reports/gdpr33_v6_prompt_ablation_v1_manifest.json)。
 
+**Part 3 下游回放完成。** 原 prompt 的 F1 复现为 0.5281。八组中完整组 111
+达到 0.5207，Part 2 六字段最高的 011 达到 0.5031。固定原表的 201 个评分单元
+与阈值，新增 API 调用 0 次。
+[下游运行清单](../outputs/reports/gdpr33_part3_ablation_replay_v1_manifest.json)。
+
 ## 统一 E1 第 19 例后重跑论文实验（2026-11-12）
 
 统一提示词重跑已完成。EStG 新测 900 条，两组请求完全相同的历史对照共 300 条。GDPR 新测 33 条，独立核对 201 个开发集单元。德语 426 条均进入分母。表 I 五字段 Micro-F1 为 0.708906，GDPR 固定阈值 F1 为 0.487500，德语 Macro-F1 为 0.868634。
