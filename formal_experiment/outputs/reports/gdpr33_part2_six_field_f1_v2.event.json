@@ -1,0 +1,58 @@
+{
+  "local_event_sha256": "0e35781711a9ec0ea00bb1589642a6846c4446077e5892c2e3cfa02dc2b8a464",
+  "workspace_changed_path_count": 108,
+  "event": {
+    "blocker_codes": [],
+    "command": "python formal_experiment/scripts/record_change.py",
+    "event_type": "experiment_run",
+    "experiment": {
+      "manifests": [
+        "outputs/reports/gdpr33_part2_six_field_f1_v2.json"
+      ],
+      "method": "sun_rule_only,direct_llm",
+      "result_summary": "33 条每组，六项等权 Overall F1：Sun 0.721030，原提示词 LLM-SE 0.860210，统一提示词 LLM-SE 0.863473。",
+      "run_command": "python -B formal_experiment/scripts/score_gdpr33_part2_six_field_f1_v2.py",
+      "run_id": "gdpr33_part2_six_field_f1_v2",
+      "stage": "stage2",
+      "status": "succeeded"
+    },
+    "final_experiment_ready": true,
+    "git_commit": "b80a8b53fe2148ae37605f2763361c5993164568",
+    "git_dirty": true,
+    "integrity_pass": true,
+    "notes": "按用户要求仅报告字段 F1 和六字段等权平均。情态分数为 33 条法规的标签集合 F1 均值，漏标签和多标签都计入。绑定并复用前次数据、预测与五字段 F1；本次作用域为 GDPR 开发集。仅版本化聚合结果和本次事件的独立凭据。",
+    "purpose": "GDPR-33 Part 2 六要素等权 F1 复算",
+    "safety": {
+      "artifacts": "created_no_overwrite",
+      "gold": "audit_read_only",
+      "llm_api": "not_called"
+    },
+    "schema_version": "1.0",
+    "test_command": [
+      "D:\\environment\\Python\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp",
+      "D:\\Paper\\experiment\\LLM4BPC\\formal_experiment\\.tmp\\record-focused-wctkwlip\\pytest",
+      "tests/test_gdpr33_part2_six_field_f1_v2.py",
+      "tests/test_gdpr33_part2_comparison_v1.py"
+    ],
+    "test_returncode": 0,
+    "test_scope": "focused",
+    "test_source": "fresh_run",
+    "test_summary": "5 passed in 0.46s",
+    "test_targets": [
+      "tests/test_gdpr33_part2_six_field_f1_v2.py",
+      "tests/test_gdpr33_part2_comparison_v1.py"
+    ],
+    "timestamp_utc": "2026-11-29T12:30:06.594611+00:00",
+    "warning_codes": [
+      "sun_original_code_unavailable",
+      "review_aids_zh_not_generated",
+      "estg_reconstruction_development_only"
+    ]
+  }
+}

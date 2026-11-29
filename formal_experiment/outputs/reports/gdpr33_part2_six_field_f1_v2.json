@@ -1,0 +1,53 @@
+{
+  "run_id": "gdpr33_part2_six_field_f1_v2",
+  "scope": "33 user-reviewed GDPR development requirements",
+  "command": "python -B formal_experiment/scripts/score_gdpr33_part2_six_field_f1_v2.py",
+  "llm_api_calls": 0,
+  "input_comparison": {
+    "path": "outputs/reports/gdpr33_part2_comparison_v1.json",
+    "sha256": "3090c068aedd2fc57fcc5b43fa86013699bf4320b5487196869a33e85e9d89d4"
+  },
+  "reference_projection_sha256": "cc09bb0bb98f4fbc3d946aedf4a89534ba7417e967a48d6349a6b25890cb4deb",
+  "scorer_lf_sha256": "6945a9dca5336fbfbc1649a0a096861750028aa5b4a7fcab8e9beb4867f0422d",
+  "modality_f1": "Mean over 33 requirements of 2 * matching labels / (reference labels + predicted labels).",
+  "span_field_f1": "Existing same-field character-overlap F1 per field.",
+  "overall_f1": "Arithmetic mean of modality, actor, action, condition, constraint and exception F1.",
+  "methods": {
+    "sun": {
+      "field_f1": {
+        "modality": 0.8585858585858586,
+        "actor": 0.7027371101209422,
+        "action": 0.7680991095625243,
+        "condition": 0.6759052302190433,
+        "constraint": 0.5516234950747901,
+        "exception": 0.7692307692307692
+      },
+      "overall_f1": 0.7210302621323212,
+      "modality_exact_label_set_matches": 27
+    },
+    "llm_se_original": {
+      "field_f1": {
+        "modality": 0.8787878787878788,
+        "actor": 0.9166666666666667,
+        "action": 0.9659714599341382,
+        "condition": 0.9140148950575492,
+        "constraint": 0.7165876777251184,
+        "exception": 0.7692307692307692
+      },
+      "overall_f1": 0.8602098912336867,
+      "modality_exact_label_set_matches": 27
+    },
+    "llm_se_e1_r19": {
+      "field_f1": {
+        "modality": 0.9797979797979798,
+        "actor": 0.9014084507042254,
+        "action": 0.9421915444348576,
+        "condition": 0.8976063829787234,
+        "constraint": 0.6906050172159371,
+        "exception": 0.7692307692307692
+      },
+      "overall_f1": 0.8634733573937488,
+      "modality_exact_label_set_matches": 31
+    }
+  }
+}
