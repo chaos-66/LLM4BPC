@@ -1,11 +1,12 @@
-# Prompt 主入口
+# LLM-SE 合规语义抽取提示词
 
-按 2026-11-30 用户决定，**Part 2 的 LLM-SE 与 E/S/J 消融共用原版 v6**。
+按 2026-11-30 用户决定，Part 2 与 E/S/J 消融共用的主提示词统一命名为
+**LLM-SE 合规语义抽取提示词**（LLM-SE Semantic Extraction Prompt），完整组为 `111`。
 以实验绑定和文件 SHA-256 识别版本，不按修改时间、文件内标题或试验分数选版本。
 
 | 用途 | 唯一来源 | 说明 |
 |---|---|---|
-| Part 2 完整提示词 | [原版 v6](sun_compat/direct_llm_sun_record_prompt_v6_d1r1_2026_08_05.md) | 通用运行器 `scripts/run_direct_llm.py` 的默认值 |
+| Part 2 完整提示词 | [LLM-SE 合规语义抽取提示词](sun_compat/direct_llm_sun_record_prompt_v6_d1r1_2026_08_05.md) | 通用运行器 `scripts/run_direct_llm.py` 的默认值 |
 | 消融提示词 | [E/S/J 八组及清单](sun_compat/ablation_v2_factorial/) | 位序为 E、S、J；`111` 是完整组 |
 | 版本、哈希与归档登记 | [registry.json](registry.json) | 区分主版本、消融臂、辅助材料和历史兼容副本 |
 
@@ -19,12 +20,13 @@
 E 是语义示例，S 是六要素语义解释规则，J 是显式 JSON 输出契约。
 其余七组只用于消融，不能因某组得分最高就替换完整版本。
 最近的 [GDPR-33 消融预检](../outputs/reports/gdpr33_v6_prompt_ablation_v1_preflight.json)
-绑定同一套原版 v6 八组提示词；[运行清单](../outputs/reports/gdpr33_v6_prompt_ablation_v1_manifest.json)
+绑定同一套 LLM-SE E/S/J 八组提示词；[运行清单](../outputs/reports/gdpr33_v6_prompt_ablation_v1_manifest.json)
 记录已完成运行。EStG 表 I 与表 II 的 `111` 使用各自保存的预测，
 共用提示词不代表预测、模型调用或指标可以互换。
 
-原版 v6 的文件内标题和 `version` 注释仍写 v5，这是冻结文件的历史标记。
-为保留实验哈希，本轮不改原文；实际是六个示例，文中的“四个示例”也是历史措辞。
+旧路径中的 `v6`、文件内标题及 `version` 注释中的 `v5` 仅为历史兼容标记，
+不作为当前展示名称。为保留实验哈希，本轮不改冻结文件的路径和原文；
+实际是六个示例，文中的“四个示例”也是历史措辞。
 
 ## 其他版本的归档方式
 
@@ -41,7 +43,7 @@ E 是语义示例，S 是六要素语义解释规则，J 是显式 JSON 输出�
 
 中文辅助、AI 审核、dry-run 和 fixture 属于辅助任务材料，按原职责保留，
 不能当作 Part 2 完整抽取提示词。德语情态调优、22-shot/E1/S1 和统一 E1-R19 的
-本地材料及已有运行记录保留各自来源；它们不覆盖本次选择的 v6 主入口，
+本地材料及已有运行记录保留各自来源；它们不覆盖本次选择的主提示词，
 不被复制进可推送归档包。`docs/agent_prompts/` 是 Agent 派工说明，不属于模型抽取版本。
 
 本次统一入口与封存不重跑实验，不改 Gold、预测、结果或冻结 manifest；

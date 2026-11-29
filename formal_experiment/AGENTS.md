@@ -4,12 +4,14 @@ This directory is the only active experiment surface.
 
 ## Current Part 2 prompt selection and archive (2026-11-30)
 
-用户要求以 Part 2 与最新 E/S/J 消融共用的**原版 v6**为主，其他版本归档。
+用户要求以 Part 2 与最新 E/S/J 消融共用的提示词为主，其他版本归档。
+当前统一展示名称为 **LLM-SE 合规语义抽取提示词**（LLM-SE Semantic Extraction Prompt），
+不再使用版本号作展示名。旧文件名、loader ID 和冻结原文保留为历史兼容标识。
 唯一主入口为 `prompts/README.md`，机器登记为 `prompts/registry.json`。
 主文件 `prompts/sun_compat/direct_llm_sun_record_prompt_v6_d1r1_2026_08_05.md`
 与 `ablation_v2_factorial/direct_llm_v6_111.md`、论文表 I/II 的完整提示词副本
 逐字节一致，SHA-256 为 `3aa64877cd4c4dae9f13cb40d102c3c9b04cc9bee5d478c34ad04621c0ede895`。
-`run_direct_llm.py` 默认选择该 v6；不得以 plain、simplification、modular、
+`run_direct_llm.py` 默认选择该主提示词；不得以 plain、simplification、modular、
 actor refinement、德语情态调优或 E1-R19 候选静默替代，也不按最高消融分数选主版本。
 
 其余已版本化的 Part 2 候选及说明按 registry 登记封存到

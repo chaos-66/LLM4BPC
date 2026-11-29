@@ -1,6 +1,6 @@
-"""Guarded direct-LLM extraction with the shared Part 2 / ablation v6 prompt.
+"""Guarded direct-LLM extraction with the LLM-SE Semantic Extraction Prompt.
 
-The default is the frozen v6 prompt, byte-identical to the E/S/J ablation's
+The default is the shared Part 2 prompt, byte-identical to the E/S/J ablation's
 complete arm (111). Historical compatibility prompts require an explicit
 ``--prompt-name``; their text and processing are preserved. The plain variant
 remains development-only and keeps its metadata adapter and output guards.
@@ -179,7 +179,7 @@ def main() -> int:
         type=str,
         default=PROMPTName,
         choices=ALLOWED_PROMPT_NAMES,
-        help="Prompt file stem (default: shared Part 2 / E/S/J-111 frozen v6). "
+        help="Prompt file stem (default: LLM-SE Semantic Extraction Prompt, E/S/J-111). "
         "Other allowlisted names are archived compatibility variants, selected explicitly.",
     )
     parser.add_argument(
