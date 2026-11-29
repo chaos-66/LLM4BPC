@@ -1,14 +1,15 @@
 % Target: 2027_CSCWD_LLM_SE (22).pdf. Apply these blocks at the indicated locations.
-% Table IV and Fig. 3 use the frozen records and results in
+% The three historical Table IV rows and Fig. 3 use the frozen records and results in
 % formal_experiment/paper_experiments/04_gdpr_table_III_and_fig3/.
 % The E1-R19 comparison comes from 06_unified_E1_R19/paper_results.json.
+% The latest v6 replay uses outputs/reports/gdpr33_part3_ablation_replay_v1_manifest.json.
 
 % Abstract: replace its final sentence about the GDPR benchmark.
-On the GDPR-based development benchmark, LLM-SE with the original GDPR extraction prompt achieves an F1 of 0.5281, compared with 0.4353 for the Sun reconstruction under the shared checking procedure.
+On the GDPR development benchmark, LLM-SE achieves a checking F1 of 0.5281 with the original GDPR prompt and 0.5207 in the full v6 rerun, compared with 0.4353 for Sun under the shared checker.
 
 % IV-A, Model and Parameter Settings: replace the sentence beginning
 % "For the full LLM-SE configuration".
-The full LLM-SE configuration for EStG-150 and German modality classification uses the same 22-shot prompt with the shared base layer and all three components, E, S, and J. The main GDPR comparison uses CR Records generated with the original GDPR extraction prompt.
+The full LLM-SE configuration for EStG-150 and German modality classification uses the same 22-shot prompt with the shared base layer and all three components, E, S, and J. The GDPR comparison uses Rule Records from the original GDPR prompt and the new full v6 run (E/S/J = 111). We replayed all eight saved GDPR v6 configurations using the same checker, thresholds, and evaluation units.
 
 % IV-A, Model and Parameter Settings: replace the sentence beginning
 % "We separately report a 9 x 9 development grid".
@@ -17,7 +18,7 @@ The supplementary $9\times9$ grid over 0.40--0.80 uses the later 22-shot GDPR ex
 % Table IV: replace the table and retain its current label if different.
 \begin{table}[t]
 \centering
-\caption{Compliance-checking performance using local reconstructions of Sun et al.~\cite{sun2024design} and Winter et al.~\cite{winter2020assessing}. LLM-SE uses the original GDPR extraction prompt.}
+\caption{Compliance checking on the GDPR development benchmark. Sun et al.~\cite{sun2024design} and Winter et al.~\cite{winter2020assessing} are local reconstructions. The two LLM-SE rows report the original extraction and the full v6 rerun (111).}
 \label{tab:downstream_results}
 \begin{tabular}{lccc}
 \hline
@@ -25,7 +26,8 @@ The supplementary $9\times9$ grid over 0.40--0.80 uses the later 22-shot GDPR ex
 \hline
 Sun et al. & 0.3663 & 0.5362 & 0.4353 \\
 Winter et al. & \textbf{0.4634} & 0.5507 & 0.5033 \\
-LLM-SE (Ours) & 0.4312 & \textbf{0.6812} & \textbf{0.5281} \\
+LLM-SE (original) & 0.4312 & \textbf{0.6812} & \textbf{0.5281} \\
+LLM-SE (v6 111) & 0.4400 & 0.6377 & 0.5207 \\
 \hline
 \end{tabular}
 \end{table}
@@ -36,9 +38,11 @@ LLM-SE (Ours) & 0.4312 & \textbf{0.6812} & \textbf{0.5281} \\
 
 % IV-B, Evaluation on Compliance Checking: replace the Threshold
 % Sensitivity and Performance Comparison paragraphs under this heading.
-\textit{(1) Threshold Sensitivity.} Fig.~3 uses the same CR Records as Table~\ref{tab:downstream_results}. LLM-SE exceeds the Sun reconstruction at all nine plotted threshold combinations. With $\theta=0.45$, LLM-SE reaches its highest plotted F1 of 0.5281 at $\gamma=0.55$. With $\gamma=0.55$, it reaches the same F1 at $\theta=0.45$, 0.55, and 0.65. The main comparison uses shared thresholds of $\gamma=0.55$ and $\theta=0.45$ for Sun and LLM-SE.
+\textit{(1) Threshold Sensitivity.} Fig.~3 uses the Sun and original LLM-SE Rule Records from Table~\ref{tab:downstream_results}. The original LLM-SE exceeds the Sun reconstruction at all nine plotted threshold combinations. With $\theta=0.45$, LLM-SE reaches its highest plotted F1 of 0.5281 at $\gamma=0.55$. With $\gamma=0.55$, it reaches the same F1 at $\theta=0.45$, 0.55, and 0.65. The main comparison uses shared thresholds of $\gamma=0.55$ and $\theta=0.45$ for Sun and LLM-SE.
 
-\textit{(2) Performance Comparison.} In Table~\ref{tab:downstream_results}, LLM-SE achieves higher F1 (0.5281 vs.\ 0.4353), precision, and recall than Sun under the shared checker. Compared with the Winter reconstruction, which uses a separate checker, LLM-SE has higher F1 and recall and lower precision. The Winter comparison therefore reflects both extraction and checking differences. In the later 22-shot run, LLM-SE achieves an F1 of 0.4875 with the same checker, thresholds, and evaluation units. These results are specific to the GDPR development benchmark. Only eight scoring units cover out-of-order violations.
+\textit{(2) Performance Comparison.} In Table~\ref{tab:downstream_results}, the original LLM-SE achieves higher F1 (0.5281 vs.\ 0.4353), precision, and recall than Sun under the shared checker. Compared with the Winter reconstruction, which uses a separate checker, the original LLM-SE has higher F1 and recall and lower precision. The Winter comparison therefore reflects both extraction and checking differences. The separate 22-shot run achieves an F1 of 0.4875 with the same checker, thresholds, and evaluation units.
+
+In the new v6 batch, the full configuration (111) achieves the highest checking F1 of 0.5207 across eight configurations, 0.74 percentage points below the original run. The 011 configuration raises six-field extraction F1 from 0.8602 to 0.8916. Its checking F1 is 0.5031, with 41 of 69 violations detected. This is six fewer than the original run, including five fewer incorrect-actor violations. The replay uses the same 201 scoring units and fixed thresholds. These results describe the GDPR development benchmark, where eight scoring units cover out-of-order violations.
 
 % V, Conclusion: replace the sentences reporting and qualifying the GDPR results.
-On the GDPR development benchmark, LLM-SE with the original GDPR extraction prompt achieves an F1 of 0.5281, compared with 0.4353 for the Sun reconstruction under the shared checker and 0.5033 for the Winter reconstruction under its own settings. The later 22-shot prompt yields an F1 of 0.4875 in the same evaluation, showing that downstream performance varies with the extraction configuration on this development benchmark.
+On the GDPR development benchmark, LLM-SE with the original GDPR prompt achieves a checking F1 of 0.5281, compared with 0.4353 for Sun under the shared checker and 0.5033 for Winter under its own settings. The full v6 rerun reaches 0.5207, and the v6 configuration with the highest six-field extraction F1 reaches 0.5031 in checking. The separate 22-shot run reaches 0.4875.
