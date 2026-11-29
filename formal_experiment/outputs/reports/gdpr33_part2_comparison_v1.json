@@ -1,0 +1,514 @@
+{
+  "run_id": "gdpr33_part2_comparison_v1",
+  "status": "completed_development_replay",
+  "command": "python -B formal_experiment/scripts/score_gdpr33_part2_v1.py",
+  "data_scope": "33 paper requirements with user-confirmed six-field reviews",
+  "llm_api_calls": 0,
+  "review_snapshot_sha256": "7baade17ff4629532f68f7d7a152f4d82b459d1bccd7c7d544bae963cd0d77bd",
+  "reference_projection_sha256": "cc09bb0bb98f4fbc3d946aedf4a89534ba7417e967a48d6349a6b25890cb4deb",
+  "inputs": {
+    "requirements": {
+      "path": "paper_experiments/04_gdpr_table_III_and_fig3/requirements_33.json",
+      "sha256": "263ac8bb7b2630d82e6ebfdca60c16efd367e8e0171317fd00a015263e617eef"
+    },
+    "clause_decisions": {
+      "path": "data/development/human_review/gdpr33_clause_decisions_v1.json",
+      "sha256": "05ef4e5d26f676e396d62e0096ba3b674cbb5d0d071d622c7f75a37d18beab8d"
+    }
+  },
+  "code_lf_sha256": {
+    "scripts/score_gdpr33_part2_v1.py": "424c631266112f556592b877577b496c2a3592b7ca758d802abab86c872d3479",
+    "src/bpc_hybrid/sep_c3_primary_evaluation.py": "5c5db1b951d86120c93ce2f1fcf0a7612b6f8d440477ff78671c7022c8668f53",
+    "src/bpc_hybrid/stage2_sun_literal_overlap.py": "a6df234611ef63ab9d47a3d5e886c3a711ccce8c6e5d8e164e42826bef978de7",
+    "src/bpc_hybrid/formal_stage2_evaluation.py": "28be155401ff44479771c0c1901e170c3064e076b36f24cfc094f257ab87b3a0"
+  },
+  "primary_evaluator": "sep_c3_primary_evaluation.evaluate_primary_view",
+  "span_metric": "same-field nonempty character overlap, no span merging",
+  "modality_metric": "four-class macro-F1 on first label, matching the EStG paper evaluator",
+  "modality_reference_support_first_label": {
+    "obligation": 29,
+    "permission": 4
+  },
+  "reference_projection_actions": [
+    {
+      "rule_id": "R5-D-01",
+      "field": "actor"
+    },
+    {
+      "rule_id": "R5-D-02",
+      "field": "actor"
+    },
+    {
+      "rule_id": "R5-D-10",
+      "field": "actor"
+    },
+    {
+      "rule_id": "R5-S1-T2",
+      "field": "action"
+    },
+    {
+      "rule_id": "R5-S3-T2",
+      "field": "actor"
+    },
+    {
+      "rule_id": "R5-S4-T3",
+      "field": "actor"
+    },
+    {
+      "rule_id": "R5-S4-T3",
+      "field": "condition"
+    },
+    {
+      "rule_id": "R5-S5-T4",
+      "field": "actor"
+    },
+    {
+      "rule_id": "R5-S5-T4",
+      "field": "action"
+    },
+    {
+      "rule_id": "R5-S6-T2",
+      "field": "action"
+    }
+  ],
+  "methods": {
+    "sun": {
+      "prediction_source": {
+        "path": "paper_experiments/04_gdpr_table_III_and_fig3/native_CR_records/Sun.jsonl",
+        "sha256": "b6561ad1a18e395393d35cb138343e7d92992192f7acb7d2caff974d497a7934"
+      },
+      "sample_count": 33,
+      "failed_count": 0,
+      "per_field": {
+        "actor": {
+          "ground_truth": 37,
+          "extracted": 30,
+          "matched_predictions": 23,
+          "matched_ground_truth": 24,
+          "misclassified": 7,
+          "missed": 13,
+          "precision": 0.7666666666666667,
+          "recall": 0.6486486486486487,
+          "f1": 0.7027371101209422
+        },
+        "action": {
+          "ground_truth": 41,
+          "extracted": 41,
+          "matched_predictions": 32,
+          "matched_ground_truth": 31,
+          "misclassified": 9,
+          "missed": 10,
+          "precision": 0.7804878048780488,
+          "recall": 0.7560975609756098,
+          "f1": 0.7680991095625243
+        },
+        "condition": {
+          "ground_truth": 31,
+          "extracted": 50,
+          "matched_predictions": 27,
+          "matched_ground_truth": 28,
+          "misclassified": 23,
+          "missed": 3,
+          "precision": 0.54,
+          "recall": 0.9032258064516129,
+          "f1": 0.6759052302190433
+        },
+        "constraint": {
+          "ground_truth": 31,
+          "extracted": 68,
+          "matched_predictions": 27,
+          "matched_ground_truth": 28,
+          "misclassified": 41,
+          "missed": 3,
+          "precision": 0.39705882352941174,
+          "recall": 0.9032258064516129,
+          "f1": 0.5516234950747901
+        },
+        "exception": {
+          "ground_truth": 6,
+          "extracted": 7,
+          "matched_predictions": 5,
+          "matched_ground_truth": 5,
+          "misclassified": 2,
+          "missed": 1,
+          "precision": 0.7142857142857143,
+          "recall": 0.8333333333333334,
+          "f1": 0.7692307692307692
+        }
+      },
+      "five_field_micro": {
+        "ground_truth": 146,
+        "extracted": 196,
+        "matched_predictions": 114,
+        "matched_ground_truth": 116,
+        "misclassified": 82,
+        "missed": 30,
+        "precision": 0.5816326530612245,
+        "recall": 0.7945205479452054,
+        "f1": 0.6716099542915186
+      },
+      "modality": {
+        "schema_version": "formal_stage2_modality_labels@1.0.0",
+        "classes": [
+          "obligation",
+          "permission",
+          "prohibition",
+          "definition"
+        ],
+        "records": 33,
+        "accuracy": 0.8484848484848485,
+        "macro_f1": 0.23333333333333334,
+        "per_class": [
+          {
+            "class": "obligation",
+            "precision": 0.9032258064516129,
+            "recall": 0.9655172413793104,
+            "f1": 0.9333333333333333
+          },
+          {
+            "class": "permission",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "class": "prohibition",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "class": "definition",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ],
+        "separate_from_span_metrics": true,
+        "unlabeled_predictions": 0
+      },
+      "modality_all_labels_diagnostic": {
+        "class_support_by_requirement": {
+          "obligation": {
+            "reference": 30,
+            "predicted": 31,
+            "matched": 29,
+            "f1": 0.9508196721311475
+          },
+          "permission": {
+            "reference": 5,
+            "predicted": 1,
+            "matched": 1,
+            "f1": 0.3333333333333333
+          },
+          "prohibition": {
+            "reference": 1,
+            "predicted": 0,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "definition": {
+            "reference": 0,
+            "predicted": 2,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "macro_f1": 0.3210382513661202,
+        "exact_set_matches": 27
+      }
+    },
+    "llm_se_original": {
+      "prediction_source": {
+        "path": "paper_experiments/04_gdpr_table_III_and_fig3/native_CR_records/LLM-SE.jsonl",
+        "sha256": "ef4f6c518e323c231ee41affe0c1a2ce130c6cd9f7e52ca938491116867291ae"
+      },
+      "sample_count": 33,
+      "failed_count": 0,
+      "per_field": {
+        "actor": {
+          "ground_truth": 37,
+          "extracted": 35,
+          "matched_predictions": 33,
+          "matched_ground_truth": 33,
+          "misclassified": 2,
+          "missed": 4,
+          "precision": 0.9428571428571428,
+          "recall": 0.8918918918918919,
+          "f1": 0.9166666666666667
+        },
+        "action": {
+          "ground_truth": 41,
+          "extracted": 46,
+          "matched_predictions": 44,
+          "matched_ground_truth": 40,
+          "misclassified": 2,
+          "missed": 1,
+          "precision": 0.9565217391304348,
+          "recall": 0.975609756097561,
+          "f1": 0.9659714599341382
+        },
+        "condition": {
+          "ground_truth": 31,
+          "extracted": 26,
+          "matched_predictions": 25,
+          "matched_ground_truth": 27,
+          "misclassified": 1,
+          "missed": 4,
+          "precision": 0.9615384615384616,
+          "recall": 0.8709677419354839,
+          "f1": 0.9140148950575492
+        },
+        "constraint": {
+          "ground_truth": 31,
+          "extracted": 46,
+          "matched_predictions": 28,
+          "matched_ground_truth": 27,
+          "misclassified": 18,
+          "missed": 4,
+          "precision": 0.6086956521739131,
+          "recall": 0.8709677419354839,
+          "f1": 0.7165876777251184
+        },
+        "exception": {
+          "ground_truth": 6,
+          "extracted": 7,
+          "matched_predictions": 5,
+          "matched_ground_truth": 5,
+          "misclassified": 2,
+          "missed": 1,
+          "precision": 0.7142857142857143,
+          "recall": 0.8333333333333334,
+          "f1": 0.7692307692307692
+        }
+      },
+      "five_field_micro": {
+        "ground_truth": 146,
+        "extracted": 160,
+        "matched_predictions": 135,
+        "matched_ground_truth": 132,
+        "misclassified": 25,
+        "missed": 14,
+        "precision": 0.84375,
+        "recall": 0.9041095890410958,
+        "f1": 0.8728875826598089
+      },
+      "modality": {
+        "schema_version": "formal_stage2_modality_labels@1.0.0",
+        "classes": [
+          "obligation",
+          "permission",
+          "prohibition",
+          "definition"
+        ],
+        "records": 33,
+        "accuracy": 0.8787878787878788,
+        "macro_f1": 0.23387096774193547,
+        "per_class": [
+          {
+            "class": "obligation",
+            "precision": 0.8787878787878788,
+            "recall": 1.0,
+            "f1": 0.9354838709677419
+          },
+          {
+            "class": "permission",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "class": "prohibition",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "class": "definition",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ],
+        "separate_from_span_metrics": true,
+        "unlabeled_predictions": 0
+      },
+      "modality_all_labels_diagnostic": {
+        "class_support_by_requirement": {
+          "obligation": {
+            "reference": 30,
+            "predicted": 33,
+            "matched": 30,
+            "f1": 0.9523809523809523
+          },
+          "permission": {
+            "reference": 5,
+            "predicted": 0,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "prohibition": {
+            "reference": 1,
+            "predicted": 0,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "definition": {
+            "reference": 0,
+            "predicted": 0,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "macro_f1": 0.23809523809523808,
+        "exact_set_matches": 27
+      }
+    },
+    "llm_se_e1_r19": {
+      "prediction_source": {
+        "path": "outputs/development/paper_e1_r19_v1/local_only/gdpr_native.jsonl",
+        "sha256": "c87f18edb54b05b626232c5b7167df7d1264bf2d7b6966c96fbf345462e1670f"
+      },
+      "sample_count": 33,
+      "failed_count": 0,
+      "per_field": {
+        "actor": {
+          "ground_truth": 37,
+          "extracted": 34,
+          "matched_predictions": 32,
+          "matched_ground_truth": 32,
+          "misclassified": 2,
+          "missed": 5,
+          "precision": 0.9411764705882353,
+          "recall": 0.8648648648648649,
+          "f1": 0.9014084507042254
+        },
+        "action": {
+          "ground_truth": 41,
+          "extracted": 45,
+          "matched_predictions": 42,
+          "matched_ground_truth": 39,
+          "misclassified": 3,
+          "missed": 2,
+          "precision": 0.9333333333333333,
+          "recall": 0.9512195121951219,
+          "f1": 0.9421915444348576
+        },
+        "condition": {
+          "ground_truth": 31,
+          "extracted": 27,
+          "matched_predictions": 25,
+          "matched_ground_truth": 27,
+          "misclassified": 2,
+          "missed": 4,
+          "precision": 0.9259259259259259,
+          "recall": 0.8709677419354839,
+          "f1": 0.8976063829787234
+        },
+        "constraint": {
+          "ground_truth": 31,
+          "extracted": 46,
+          "matched_predictions": 27,
+          "matched_ground_truth": 26,
+          "misclassified": 19,
+          "missed": 5,
+          "precision": 0.5869565217391305,
+          "recall": 0.8387096774193549,
+          "f1": 0.6906050172159371
+        },
+        "exception": {
+          "ground_truth": 6,
+          "extracted": 7,
+          "matched_predictions": 5,
+          "matched_ground_truth": 5,
+          "misclassified": 2,
+          "missed": 1,
+          "precision": 0.7142857142857143,
+          "recall": 0.8333333333333334,
+          "f1": 0.7692307692307692
+        }
+      },
+      "five_field_micro": {
+        "ground_truth": 146,
+        "extracted": 159,
+        "matched_predictions": 131,
+        "matched_ground_truth": 129,
+        "misclassified": 28,
+        "missed": 17,
+        "precision": 0.8238993710691824,
+        "recall": 0.8835616438356164,
+        "f1": 0.8526881449151046
+      },
+      "modality": {
+        "schema_version": "formal_stage2_modality_labels@1.0.0",
+        "classes": [
+          "obligation",
+          "permission",
+          "prohibition",
+          "definition"
+        ],
+        "records": 33,
+        "accuracy": 1.0,
+        "macro_f1": 0.5,
+        "per_class": [
+          {
+            "class": "obligation",
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "class": "permission",
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "class": "prohibition",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "class": "definition",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ],
+        "separate_from_span_metrics": true,
+        "unlabeled_predictions": 0
+      },
+      "modality_all_labels_diagnostic": {
+        "class_support_by_requirement": {
+          "obligation": {
+            "reference": 30,
+            "predicted": 30,
+            "matched": 30,
+            "f1": 1.0
+          },
+          "permission": {
+            "reference": 5,
+            "predicted": 4,
+            "matched": 4,
+            "f1": 0.8888888888888888
+          },
+          "prohibition": {
+            "reference": 1,
+            "predicted": 0,
+            "matched": 0,
+            "f1": 0.0
+          },
+          "definition": {
+            "reference": 0,
+            "predicted": 0,
+            "matched": 0,
+            "f1": 0.0
+          }
+        },
+        "macro_f1": 0.4722222222222222,
+        "exact_set_matches": 31
+      }
+    }
+  }
+}

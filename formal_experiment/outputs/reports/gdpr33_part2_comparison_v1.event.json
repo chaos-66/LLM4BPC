@@ -1,0 +1,60 @@
+{
+  "local_event_sha256": "de82ef0709683a077fb24de39514697379de254528196a57d840650f0d4f3ae4",
+  "workspace_changed_path_count": 108,
+  "event": {
+    "blocker_codes": [],
+    "command": "python formal_experiment/scripts/record_change.py",
+    "event_type": "experiment_run",
+    "experiment": {
+      "manifests": [
+        "outputs/reports/gdpr33_part2_comparison_v1.json"
+      ],
+      "method": "sun_rule_only,direct_llm",
+      "result_summary": "33 条每组，五字段 Micro-F1：Sun 0.671610，原提示词 LLM-SE 0.872888，统一提示词 LLM-SE 0.852688。首情态四分类 Macro-F1：0.233333、0.233871、0.500000。",
+      "run_command": "python -B formal_experiment/scripts/score_gdpr33_part2_v1.py",
+      "run_id": "gdpr33_part2_comparison_v1",
+      "stage": "stage2",
+      "status": "succeeded"
+    },
+    "final_experiment_ready": true,
+    "git_commit": "c230e4f20de00f8d08a63066502530f52c722c0e",
+    "git_dirty": true,
+    "integrity_pass": true,
+    "notes": "使用 33 条用户已确认的本地审核快照及已存预测。逐项核对 15 组字符重叠计数。非照抄条目回指记入本地锚点记录，保留六要素审核文件，未修改正式 Gold、Part 3 或 EStG。仅提交聚合指标与本次事件的独立副本。",
+    "purpose": "GDPR-33 Part 2 已确认六要素离线评分",
+    "safety": {
+      "artifacts": "created_no_overwrite",
+      "gold": "audit_read_only",
+      "llm_api": "not_called"
+    },
+    "schema_version": "1.0",
+    "test_command": [
+      "D:\\environment\\Python\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp",
+      "D:\\Paper\\experiment\\LLM4BPC\\formal_experiment\\.tmp\\record-focused-qi9lri5h\\pytest",
+      "tests/test_gdpr33_part2_comparison_v1.py",
+      "tests/test_stage2_fine_gold_span_primary_view_v1.py::test_genuine_overlap_still_matches",
+      "tests/test_stage2_sun_literal_overlap.py::test_many_to_many_overlap_has_no_one_to_one_restriction"
+    ],
+    "test_returncode": 0,
+    "test_scope": "focused",
+    "test_source": "fresh_run",
+    "test_summary": "5 passed in 0.53s",
+    "test_targets": [
+      "tests/test_gdpr33_part2_comparison_v1.py",
+      "tests/test_stage2_fine_gold_span_primary_view_v1.py::test_genuine_overlap_still_matches",
+      "tests/test_stage2_sun_literal_overlap.py::test_many_to_many_overlap_has_no_one_to_one_restriction"
+    ],
+    "timestamp_utc": "2026-11-29T12:23:44.555140+00:00",
+    "warning_codes": [
+      "sun_original_code_unavailable",
+      "review_aids_zh_not_generated",
+      "estg_reconstruction_development_only"
+    ]
+  }
+}
