@@ -17,10 +17,12 @@ F1 of 0.5281, compared with 0.4353 for Sun under the shared checker.
 % BEGIN datasets
 \textbf{Datasets.} EStG-150 contains English translations of 150 segments selected from 885
 candidates in the Austrian Income Tax Act~\cite{sun2024design}. An author verified and
-corrected the LLM-generated reference annotations. The separate German modality dataset uses
-a training/development/test split of 1,985/420/426 segments after excluding two records with
-conflicting labels. The GDPR-based development benchmark contains 33 requirements from 21
-articles and 115 simplified BPMN models. Its 115 process--requirement pairs yield 201
+corrected the LLM-generated reference annotations. For German modality classification, we used
+the labeled Austrian income tax corpus introduced by Michel et al.~\cite{michel2022identification}
+and distributed with the supplementary materials of Sun et al.~\cite{sun2024design}.
+After excluding two records with conflicting labels, we split the corpus into 1,985 training,
+420 development, and 426 test segments. The GDPR-based development benchmark contains 33 requirements
+from 21 articles and 115 simplified BPMN models. Its 115 process--requirement pairs yield 201
 scoring units, comprising 113 missing-action, 80 incorrect-actor, and 8 out-of-order units.
 Of these, 69 are violations and 132 are compliant. This benchmark was also used for
 threshold selection.
