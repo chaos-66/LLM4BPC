@@ -137,11 +137,10 @@ def test_metadata_attachment_does_not_hide_invalid_span():
 
 
 @pytest.mark.parametrize("unsafe", ["missing_development", "formal_output", "formal_manifest", "path_escape"])
-def test_default_plain_prompt_cannot_write_formal_or_escaping_paths(unsafe, runner, monkeypatch, capsys):
-    assert runner.PROMPTName == PLAIN_PROMPT_NAME
+def test_explicit_plain_prompt_cannot_write_formal_or_escaping_paths(unsafe, runner, monkeypatch, capsys):
     root = runner.ROOT / "outputs/development/s2_prompt_cleanup_v1"
     output, manifest = root / "new/predictions.jsonl", root / "new/manifest.json"
-    args = ["run_direct_llm.py", "--allow-llm"]
+    args = ["run_direct_llm.py", "--prompt-name", PLAIN_PROMPT_NAME, "--allow-llm"]
     if unsafe != "missing_development":
         args.append("--development")
     if unsafe == "formal_output":
@@ -159,7 +158,8 @@ def test_default_plain_prompt_cannot_write_formal_or_escaping_paths(unsafe, runn
 def test_plain_prompt_still_requires_real_call_authorization(runner, monkeypatch, capsys):
     root = runner.ROOT / "outputs/development/s2_prompt_cleanup_v1"
     monkeypatch.setattr(sys, "argv", [
-        "run_direct_llm.py", "--development", "--output", str(root / "new/predictions.jsonl"),
+        "run_direct_llm.py", "--prompt-name", PLAIN_PROMPT_NAME,
+        "--development", "--output", str(root / "new/predictions.jsonl"),
         "--manifest", str(root / "new/manifest.json"),
     ])
     assert runner.main() == 2
@@ -190,7 +190,8 @@ def test_runner_processes_plain_response_through_existing_validation(runner, mon
 
     monkeypatch.setattr(runner, "RealAPITransport", FakeTransport)
     monkeypatch.setattr(sys, "argv", [
-        "run_direct_llm.py", "--development", "--allow-llm", "--max-calls", "1",
+        "run_direct_llm.py", "--prompt-name", PLAIN_PROMPT_NAME,
+        "--development", "--allow-llm", "--max-calls", "1",
         "--input", str(input_path), "--output", str(output), "--manifest", str(manifest),
     ])
     assert runner.main() == 0

@@ -2,6 +2,23 @@
 
 This directory is the only active experiment surface.
 
+## Current Part 2 prompt selection and archive (2026-11-30)
+
+用户要求以 Part 2 与最新 E/S/J 消融共用的**原版 v6**为主，其他版本归档。
+唯一主入口为 `prompts/README.md`，机器登记为 `prompts/registry.json`。
+主文件 `prompts/sun_compat/direct_llm_sun_record_prompt_v6_d1r1_2026_08_05.md`
+与 `ablation_v2_factorial/direct_llm_v6_111.md`、论文表 I/II 的完整提示词副本
+逐字节一致，SHA-256 为 `3aa64877cd4c4dae9f13cb40d102c3c9b04cc9bee5d478c34ad04621c0ede895`。
+`run_direct_llm.py` 默认选择该 v6；不得以 plain、simplification、modular、
+actor refinement、德语情态调优或 E1-R19 候选静默替代，也不按最高消融分数选主版本。
+
+其余已版本化的 Part 2 候选及说明按 registry 登记封存到
+`_retired/prompts/part2_legacy_20261130_v1.zip`。为保持冻结 manifest、旧构建器和
+回归测试的路径绑定，原位保留历史兼容副本，字节不改；这些副本不进入默认搜索和
+活动文件目录，也不成为新任务入口。现有历史调用方仍从原路径读取；不得转而加载
+归档包。辅助翻译/审核和 fixture 不属于 Part 2 候选。本次不改变实验结果、
+模型/评价绑定、Gold、调用预算或取消决定，不授权重跑或恢复已取消方法。
+
 ## User decision: Part 2 (Stage 2) main metric uses the original Gold spans (2026-10-27)
 
 用户依据 Overlap-F1 专项审计认定原正式主评价存在客观错误：`g04_coarse_view.coarse_record()`

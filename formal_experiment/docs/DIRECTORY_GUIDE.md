@@ -35,7 +35,7 @@ Sun et al. (2024)，在本项目中特指本地独立重建。历史名称 Rules
 | `docs/` | 活动路线、状态、规范、日志和研究证据 | 活动入口只留当前版本 |
 | `outputs/` | 可重建报告和诊断 | 正式报告必须绑定 manifest |
 | `paper/` | 论文工作稿、TODO 和主张证据矩阵 | 可并行写作；结果必须来自正式 manifest |
-| `prompts/` | 版本化 prompt、少样本 fixture、dry-run 产物 | 活动；真实调用仍需授权 |
+| `prompts/` | 当前 v6、E/S/J 八组、辅助 fixture；入口见 `prompts/README.md` | `registry.json` 区分主版本与封存的历史兼容副本；真实调用仍需授权 |
 | `resources/` | marker 词表等静态资源 | 活动、版本化 |
 | `scripts/` | 检查、记录、构建、验证和 runner 入口 | 活动命令入口 |
 | `src/` | Python 实现 | 活动代码 |

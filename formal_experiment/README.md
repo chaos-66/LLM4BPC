@@ -1,5 +1,12 @@
 # Formal Experiment
 
+## 当前 Prompt
+
+**Part 2 与最新 E/S/J 消融统一以原版 v6 为主，完整组为 `111`。**
+[Prompt 主入口与归档说明](prompts/README.md) · [原版 v6](prompts/sun_compat/direct_llm_sun_record_prompt_v6_d1r1_2026_08_05.md) · [八组消融](prompts/sun_compat/ablation_v2_factorial/) · [版本登记](prompts/registry.json)。
+通用运行器默认选择 v6。其他已版本化的 Part 2 候选已封存；原路径仅作历史兼容，
+不列入活动目录。冻结提示词、预测、结果和 manifest 保留原字节。
+
 ## 论文主实验
 
 [paper_experiments/](paper_experiments/) 按《LLM-Based Semantic Extraction for Design-Time Business Process Compliance Checking》所附 PDF 的表 I、II、III 和图 3 整理。德语情态四分类作为补充实验单列。五个子目录存放实际实验文件，查看结果可直接从下表进入。

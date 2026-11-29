@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 from collections import defaultdict
 from datetime import date
@@ -86,6 +87,11 @@ def collect_files() -> list[Path]:
     tracked: it must never be discovered as an active review batch.
     """
     files: list[Path] = []
+    registry_path = ROOT / "prompts/registry.json"
+    archived_prompts = set()
+    if registry_path.is_file():
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        archived_prompts = {Path(row["path"]) for row in registry["archived_compatibility"]}
     completed = subprocess.run(
         [
             "git",
@@ -107,6 +113,8 @@ def collect_files() -> list[Path]:
         if not path.is_file():
             continue
         relative = path.relative_to(ROOT)
+        if relative in archived_prompts:
+            continue
         if relative.name in IGNORED_FILES:
             continue
         if relative.suffix.lower() in IGNORED_SUFFIXES:
@@ -129,6 +137,7 @@ def render(files: list[Path]) -> str:
         "**生成命令**：`python formal_experiment/scripts/generate_file_catalog.py`",
         "",
         "本文件只收录活动项目文件；归档仅在明确追溯时查阅，不进入默认目录。",
+        "Prompt 主入口见 `prompts/README.md`；`prompts/registry.json` 登记的历史兼容副本不列入活动目录。",
         "“开发/溯源”表示不能直接用于最终论文表格；“正式区（受门禁）”",
         "表示只有冻结和运行门禁通过后才能写入。",
         "",

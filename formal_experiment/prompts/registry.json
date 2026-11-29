@@ -1,0 +1,659 @@
+{
+  "schema_version": "part2_prompt_registry@1.0.0",
+  "decision_date": "2026-11-30",
+  "decision": "Part 2 LLM-SE and E/S/J ablation use original frozen v6; other versions are archived compatibility sources.",
+  "primary": {
+    "name": "direct_llm_sun_record_prompt_v6_d1r1_2026_08_05",
+    "path": "prompts/sun_compat/direct_llm_sun_record_prompt_v6_d1r1_2026_08_05.md",
+    "sha256": "3aa64877cd4c4dae9f13cb40d102c3c9b04cc9bee5d478c34ad04621c0ede895",
+    "status": "primary",
+    "ablation_complete_arm": "111",
+    "frozen_mirrors": [
+      "paper_experiments/02_estg150_table_I/method/LLM-SE_prompt.md",
+      "paper_experiments/03_estg150_table_II_ablation/prompts/111.md"
+    ]
+  },
+  "ablation": {
+    "directory": "prompts/sun_compat/ablation_v2_factorial",
+    "manifest": "prompts/sun_compat/ablation_v2_factorial/manifest.json",
+    "manifest_sha256": "2bab59855058ed2e63f772f41be8766af15923e7704ee3df7a4a733706d8a076",
+    "factor_order": [
+      "E",
+      "S",
+      "J"
+    ],
+    "factor_meaning": {
+      "E": "semantic examples vs structural key/type template",
+      "J": "JSON/output contract intro + rules 1-5",
+      "S": "semantic interpretation rules 9-19 and 25-27"
+    },
+    "arms": {
+      "000": {
+        "path": "prompts/sun_compat/ablation_v2_factorial/direct_llm_v6_000.md",
+        "sha256": "e1fb9a2ac23c052a3ea521de5a6d4bad089fea1bafba405c7805deb78764a1ad",
+        "paper_mirror": "paper_experiments/03_estg150_table_II_ablation/prompts/000.md"
+      },
+      "001": {
+        "path": "prompts/sun_compat/ablation_v2_factorial/direct_llm_v6_001.md",
+        "sha256": "ad1546b151263ea6442216d9911fc2171a2d792d2e3bea86353b1c6b0073c919",
+        "paper_mirror": "paper_experiments/03_estg150_table_II_ablation/prompts/001.md"
+      },
+      "010": {
+        "path": "prompts/sun_compat/ablation_v2_factorial/direct_llm_v6_010.md",
+        "sha256": "5d60ca07be80dbcfa717c995f335884ecced97ec31985edfd10a1d6477511d36",
+        "paper_mirror": "paper_experiments/03_estg150_table_II_ablation/prompts/010.md"
+      },
+      "011": {
+        "path": "prompts/sun_compat/ablation_v2_factorial/direct_llm_v6_011.md",
+        "sha256": "261d7b23e015c9faa3bcb75ad49c440dfdd96c00567fb498edeed939f364f072",
+        "paper_mirror": "paper_experiments/03_estg150_table_II_ablation/prompts/011.md"
+      },
+      "100": {
+        "path": "prompts/sun_compat/ablation_v2_factorial/direct_llm_v6_100.md",
+        "sha256": "f6b176191fd31f2d77cb876aef2a9008d186ae7db084aed4c0afd49a3d413942",
+        "paper_mirror": "paper_experiments/03_estg150_table_II_ablation/prompts/100.md"
+      },
+      "101": {
+        "path": "prompts/sun_compat/ablation_v2_factorial/direct_llm_v6_101.md",
+        "sha256": "fa5e9f0043809428b8034a08cb58ff0e98a7e5b69c5be99f88286724217f0aa3",
+        "paper_mirror": "paper_experiments/03_estg150_table_II_ablation/prompts/101.md"
+      },
+      "110": {
+        "path": "prompts/sun_compat/ablation_v2_factorial/direct_llm_v6_110.md",
+        "sha256": "0b7b93ad30e3d72f20fb809b48fdda694a2242233f203234a3f5d8dc91ab5da7",
+        "paper_mirror": "paper_experiments/03_estg150_table_II_ablation/prompts/110.md"
+      },
+      "111": {
+        "path": "prompts/sun_compat/ablation_v2_factorial/direct_llm_v6_111.md",
+        "sha256": "3aa64877cd4c4dae9f13cb40d102c3c9b04cc9bee5d478c34ad04621c0ede895",
+        "paper_mirror": "paper_experiments/03_estg150_table_II_ablation/prompts/111.md"
+      }
+    }
+  },
+  "auxiliary": [
+    {
+      "path": "prompts/sun_compat/direct_llm_few_shot_fixtures.json",
+      "status": "auxiliary_not_part2_primary"
+    },
+    {
+      "path": "prompts/sun_compat/dry_run_back_translation.md",
+      "status": "auxiliary_not_part2_primary"
+    },
+    {
+      "path": "prompts/sun_compat/dry_run_six_element.md",
+      "status": "auxiliary_not_part2_primary"
+    },
+    {
+      "path": "prompts/sun_compat/dry_run_zh_gloss.md",
+      "status": "auxiliary_not_part2_primary"
+    }
+  ],
+  "archive": {
+    "path": "_retired/prompts/part2_legacy_20261130_v1.zip",
+    "sha256": "933f4c2c10d5d3d6b523fe05b796a02b6dad331517c87ee4bbd568d9871a9320",
+    "file_count": 79,
+    "manifest_member": "ARCHIVE_MANIFEST.json",
+    "retention_policy": "Keep original compatibility paths byte-unchanged. Exclude them from the active file catalog and normal rg discovery. Historical explicit selection preserves existing guards and does not authorize cancelled methods or new API calls."
+  },
+  "archived_compatibility": [
+    {
+      "path": "prompts/sun_compat/ablation_v1/direct_llm_barrientos_style_prompt_v1.md",
+      "size_bytes": 7740,
+      "sha256": "09bb61e2b7c9b2ea60c36f65e67f08cadf860f05295a29021f4f26814b97d9c4",
+      "status": "archived_compatibility",
+      "family": "ablation_v1"
+    },
+    {
+      "path": "prompts/sun_compat/ablation_v1/direct_llm_minimal_prompt_prompt_v1.md",
+      "size_bytes": 872,
+      "sha256": "95027fe293a42e44a59b18bb4a8efaed032d91b010c42c9705270a1dcc33ed4f",
+      "status": "archived_compatibility",
+      "family": "ablation_v1"
+    },
+    {
+      "path": "prompts/sun_compat/ablation_v1/direct_llm_no_fewshot_prompt_v1.md",
+      "size_bytes": 7849,
+      "sha256": "86ed137bb02a65b4d20b83afc948fee2b755efff4525bc6c005f9d2e2f4b657a",
+      "status": "archived_compatibility",
+      "family": "ablation_v1"
+    },
+    {
+      "path": "prompts/sun_compat/ablation_v1/manifest.json",
+      "size_bytes": 2193,
+      "sha256": "0576c2e553d9ff12faedb99a051042d3c5fbc547452af9614265215121104968",
+      "status": "archived_compatibility",
+      "family": "ablation_v1"
+    },
+    {
+      "path": "prompts/sun_compat/ablation_v2/direct_llm_no_explicit_json_contract_prompt_v2.md",
+      "size_bytes": 16071,
+      "sha256": "0b7b93ad30e3d72f20fb809b48fdda694a2242233f203234a3f5d8dc91ab5da7",
+      "status": "archived_compatibility",
+      "family": "ablation_v2"
+    },
+    {
+      "path": "prompts/sun_compat/ablation_v2/direct_llm_no_semantic_examples_prompt_v2.md",
+      "size_bytes": 9053,
+      "sha256": "261d7b23e015c9faa3bcb75ad49c440dfdd96c00567fb498edeed939f364f072",
+      "status": "archived_compatibility",
+      "family": "ablation_v2"
+    },
+    {
+      "path": "prompts/sun_compat/ablation_v2/direct_llm_no_semantic_guidance_prompt_v2.md",
+      "size_bytes": 13579,
+      "sha256": "fa5e9f0043809428b8034a08cb58ff0e98a7e5b69c5be99f88286724217f0aa3",
+      "status": "archived_compatibility",
+      "family": "ablation_v2"
+    },
+    {
+      "path": "prompts/sun_compat/ablation_v2/manifest.json",
+      "size_bytes": 2629,
+      "sha256": "30036802aa26f2ea979ca6b80b24866b5df2c7e45791ae286df7779f2cff7340",
+      "status": "archived_compatibility",
+      "family": "ablation_v2"
+    },
+    {
+      "path": "prompts/sun_compat/actor_refinement_v1/direct_llm_actor_baseline_v1.md",
+      "size_bytes": 17050,
+      "sha256": "3aa64877cd4c4dae9f13cb40d102c3c9b04cc9bee5d478c34ad04621c0ede895",
+      "status": "archived_compatibility",
+      "family": "actor_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/actor_refinement_v1/direct_llm_actor_condition_projection_v1.md",
+      "size_bytes": 17544,
+      "sha256": "aac408ad9d1940eeee899d223cb51544afdc9d04de331b907d9a485e2e19792d",
+      "status": "archived_compatibility",
+      "family": "actor_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/actor_refinement_v1/direct_llm_actor_pronoun_policy_v1.md",
+      "size_bytes": 17415,
+      "sha256": "4ec0756bae791fdb0f013f80c93deeb6cfa3b14a0b2656ee89b16f76653f539f",
+      "status": "archived_compatibility",
+      "family": "actor_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/actor_refinement_v1/direct_llm_actor_role_eligibility_v1.md",
+      "size_bytes": 17430,
+      "sha256": "57d42002060ff2909855bdb0eda1ec3c9af76933b6ebd5805d002fa9fe7626dd",
+      "status": "archived_compatibility",
+      "family": "actor_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/actor_refinement_v1/manifest.json",
+      "size_bytes": 4323,
+      "sha256": "fc5192efce14e83775b97f07320ae5737ca37a3ae6e5f126e3c83d25c6bab21d",
+      "status": "archived_compatibility",
+      "family": "actor_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/actor_refinement_v1/prompt_diff_manifest.json",
+      "size_bytes": 11571,
+      "sha256": "2499467d7612c7568ceaae03c834cb4fc273a0b16b0dac860c1a4e4b8cd21192",
+      "status": "archived_compatibility",
+      "family": "actor_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/direct_llm_sun_record_prompt.md",
+      "size_bytes": 30308,
+      "sha256": "22a2a7f454fd98741d8fbde204923ecf15e9f703d3daa86e29399eb27627d7e2",
+      "status": "archived_compatibility",
+      "family": "legacy_standalone"
+    },
+    {
+      "path": "prompts/sun_compat/direct_llm_sun_record_prompt_solcand_pilot_2026_08_07.md",
+      "size_bytes": 12474,
+      "sha256": "6405d951152dbb697c111aa681721a76c1a874feaf2b24f552e575f457790aff",
+      "status": "archived_compatibility",
+      "family": "legacy_standalone"
+    },
+    {
+      "path": "prompts/sun_compat/direct_llm_sun_record_prompt_v3_2026_07_12.md",
+      "size_bytes": 20831,
+      "sha256": "37d1edd7666a5e7d55cc85f7ed11ff88b3d70181ea8ae2233072d629906df74f",
+      "status": "archived_compatibility",
+      "family": "legacy_standalone"
+    },
+    {
+      "path": "prompts/sun_compat/direct_llm_sun_record_prompt_v5_2026_07_29_frozen.md",
+      "size_bytes": 12880,
+      "sha256": "79f6f76fc9779abb87fc919e4384386ac812d40fcedaf73df0ea8ea1377af62e",
+      "status": "archived_compatibility",
+      "family": "legacy_standalone"
+    },
+    {
+      "path": "prompts/sun_compat/modality_boundary_v1/README.md",
+      "size_bytes": 2136,
+      "sha256": "d31ff9c20c8d9a446654225534362b3886fc0cb1b5c4ba50f2b0b0d7972eb3bc",
+      "status": "archived_compatibility",
+      "family": "modality_boundary_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modality_boundary_v1/boundary_guidance.md",
+      "size_bytes": 3007,
+      "sha256": "2e7f3fffffd308208c85c7e6a959f2399a2487a8cb64c3ff03874419d950cbf8",
+      "status": "archived_compatibility",
+      "family": "modality_boundary_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modality_eligibility_shots_v1/README.md",
+      "size_bytes": 2152,
+      "sha256": "91d5afda1fed11d7f7613942528f67ad2e07216104049c7f85be776291dd8cb7",
+      "status": "archived_compatibility",
+      "family": "modality_eligibility_shots_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modality_eligibility_shots_v1/selection_manifest.json",
+      "size_bytes": 1731,
+      "sha256": "fab0d1cb9711a7e63a87eeea9ed6b17d612f66a64b3fcc80c6ad8b609f25c41f",
+      "status": "archived_compatibility",
+      "family": "modality_eligibility_shots_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modality_es_minimal_v1/changes.json",
+      "size_bytes": 3641,
+      "sha256": "7a29f5a64aaac0e5443a7f9bc4bc9efc3b9f4c0f763616ca05352188757cdab3",
+      "status": "archived_compatibility",
+      "family": "modality_es_minimal_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modality_fewshot_v1/README.md",
+      "size_bytes": 3574,
+      "sha256": "92322d6030090600d96f8a19514f162c1846affa857dc9f202608e39d3d9db05",
+      "status": "archived_compatibility",
+      "family": "modality_fewshot_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modality_fewshot_v1/demonstration_header.md",
+      "size_bytes": 711,
+      "sha256": "40349bce07669ebe4a2d867534c1432e32e6bae158db2a6214d58f3c2d25ff22",
+      "status": "archived_compatibility",
+      "family": "modality_fewshot_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modality_fewshot_v1/selection_manifest.json",
+      "size_bytes": 7059,
+      "sha256": "5967ee1b02e0861c7a02f1f3a37407d4e751d4427390785ed6ac23758c6672e8",
+      "status": "archived_compatibility",
+      "family": "modality_fewshot_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modality_prohibition_shots_v1/selection_manifest.json",
+      "size_bytes": 1778,
+      "sha256": "029d7aac28ccfdbfe5bc710b7c23b05fcb6051dee0a49772f10cd820c7a8de36",
+      "status": "archived_compatibility",
+      "family": "modality_prohibition_shots_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modality_review_v1/README.md",
+      "size_bytes": 2015,
+      "sha256": "322def2807c410f35f9cf1955faed0f2286efdf5670d26e0855d2c1712d90ce8",
+      "status": "archived_compatibility",
+      "family": "modality_review_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modality_review_v1/VALIDATION.md",
+      "size_bytes": 4316,
+      "sha256": "f8050c4686beab6461045bdd2e7c0c037bff55ae425043d237605fe02e660d96",
+      "status": "archived_compatibility",
+      "family": "modality_review_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modality_review_v1/reviewer_guidance.md",
+      "size_bytes": 5474,
+      "sha256": "01bab7bb53c09deac365e11202d80d74156b9e914dec320737bbc8993f9e3d22",
+      "status": "archived_compatibility",
+      "family": "modality_review_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_condition_preservation_v1/README.md",
+      "size_bytes": 1596,
+      "sha256": "8bc6059d6c2ff7a3ceb1fe1847ac54657d27c8c506dce6521988eb029bd5b1b6",
+      "status": "archived_compatibility",
+      "family": "modular_condition_preservation_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_condition_preservation_v1/generated/direct_llm_condition_preservation_BASE_v1.md",
+      "size_bytes": 5527,
+      "sha256": "2351304b369194f7e13c0b97ade996cc43f05f7d3fc88baba0726c0c39c7c70a",
+      "status": "archived_compatibility",
+      "family": "modular_condition_preservation_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_condition_preservation_v1/generated/direct_llm_condition_preservation_RC1_v1.md",
+      "size_bytes": 5807,
+      "sha256": "2dc428ac3e59d7ef68de5a0a6d8a0778782ec292ff18bf9654fbf3af5260b32c",
+      "status": "archived_compatibility",
+      "family": "modular_condition_preservation_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_condition_preservation_v1/generated/direct_llm_condition_preservation_RC_KEEP_v1.md",
+      "size_bytes": 6159,
+      "sha256": "55bcc4fefd4adf3c94714024c3e01ea1dca7d8b5718dbd4c6f52bfea7987b34d",
+      "status": "archived_compatibility",
+      "family": "modular_condition_preservation_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_condition_preservation_v1/generated/manifest.json",
+      "size_bytes": 5195,
+      "sha256": "cc2c175dafbd4858fe47828ae98584ef6a53ba43ac9b838c223e5c36817e5482",
+      "status": "archived_compatibility",
+      "family": "modular_condition_preservation_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_definition_refinement_v1/E_examples_E4_v2.md",
+      "size_bytes": 2191,
+      "sha256": "33fcbf9f69eddc1a0645bb4ef4f8cee85070fc6ed8bfe1e8c028b8bc8265d340",
+      "status": "archived_compatibility",
+      "family": "modular_definition_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_definition_refinement_v1/README.md",
+      "size_bytes": 1373,
+      "sha256": "a35d56695c800437489423156276959595cffb96d548a4c5240cebc15be7093c",
+      "status": "archived_compatibility",
+      "family": "modular_definition_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_definition_refinement_v1/generated/compatibility/direct_llm_definition_COMPAT_R_A_R_C_R_DEF_v1.md",
+      "size_bytes": 6517,
+      "sha256": "abbfad83c1c6695209f489cd18a143c89ae81d9b69388b58e5c9936583e7ec81",
+      "status": "archived_compatibility",
+      "family": "modular_definition_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_definition_refinement_v1/generated/compatibility/direct_llm_definition_COMPAT_R_A_R_DEF_v1.md",
+      "size_bytes": 6228,
+      "sha256": "2d27f59d3d8766a741be68d35e45544fce2b2044431efbd2e6e7f787c7ee3fcf",
+      "status": "archived_compatibility",
+      "family": "modular_definition_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_definition_refinement_v1/generated/compatibility/direct_llm_definition_COMPAT_R_C_R_DEF_v1.md",
+      "size_bytes": 6163,
+      "sha256": "8ce959c39f364021dc43915d23b03e84de8e3fe6a23c843a82997630af5c4b61",
+      "status": "archived_compatibility",
+      "family": "modular_definition_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_definition_refinement_v1/generated/direct_llm_definition_BASE_v1.md",
+      "size_bytes": 4753,
+      "sha256": "a82d7370ee8d26ad81326fadef987a9f25c7ca79a3ff88e7f35e5b3c2f262124",
+      "status": "archived_compatibility",
+      "family": "modular_definition_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_definition_refinement_v1/generated/direct_llm_definition_R_DEF_v1.md",
+      "size_bytes": 5692,
+      "sha256": "202189d5fadcf25c14ede8f12d810e11d5bfbd9fff0697b01f200bbdbe558669",
+      "status": "archived_compatibility",
+      "family": "modular_definition_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_definition_refinement_v1/generated/manifest.json",
+      "size_bytes": 9246,
+      "sha256": "78a2e880fde91e9bc2d127e5cdb57b5370a5cb74ce3a96facf5b8eee4a1ebb27",
+      "status": "archived_compatibility",
+      "family": "modular_definition_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_refinement_v1/README.md",
+      "size_bytes": 1652,
+      "sha256": "b101db053f20eb14bda4474c0e44dadbd72d7f43104a7377b702057ea1540f14",
+      "status": "archived_compatibility",
+      "family": "modular_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_refinement_v1/R_A_actor_minimality.md",
+      "size_bytes": 345,
+      "sha256": "0d1a0b131c88394304ac22d510740694fed5069f9cc8b4b9612fd33285e789c9",
+      "status": "archived_compatibility",
+      "family": "modular_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_refinement_v1/R_C_constraint_recall.md",
+      "size_bytes": 280,
+      "sha256": "cfcbbc45e278ab3ad4fad8784c5a6bcc551c0b51a2e1833ac2c4e56d0571fcae",
+      "status": "archived_compatibility",
+      "family": "modular_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_refinement_v1/R_DEF_definition_guidance.md",
+      "size_bytes": 936,
+      "sha256": "dd76bb3cf6ef4f845c2c19bb7911707a988154da6d9817901a426a3e55f85344",
+      "status": "archived_compatibility",
+      "family": "modular_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_refinement_v1/generated/direct_llm_refinement_A_v1.md",
+      "size_bytes": 4984,
+      "sha256": "d24c0c0d5150dd6382260f91614cc6d475ecdb68efb2cfe8d48347272d74a580",
+      "status": "archived_compatibility",
+      "family": "modular_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_refinement_v1/generated/direct_llm_refinement_B_v1.md",
+      "size_bytes": 5330,
+      "sha256": "c468c631b6e454522994d6839f6a4021a259daedea7f3a2852b7b4343cd22849",
+      "status": "archived_compatibility",
+      "family": "modular_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_refinement_v1/generated/direct_llm_refinement_C_v1.md",
+      "size_bytes": 5265,
+      "sha256": "d58163b677c6a7bda06f4de3ea8de743d8568e0d5e2c740bdea8af48ccfa4479",
+      "status": "archived_compatibility",
+      "family": "modular_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_refinement_v1/generated/direct_llm_refinement_D_v1.md",
+      "size_bytes": 5611,
+      "sha256": "b241126dcb04001872e3bfd60deb330ed884ccad50537cc2031017a66835c091",
+      "status": "archived_compatibility",
+      "family": "modular_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_refinement_v1/generated/manifest.json",
+      "size_bytes": 6097,
+      "sha256": "3d9ceb897b0582bf862a7d4c9ca130b07533a37c272e59b37c7323bededc9414",
+      "status": "archived_compatibility",
+      "family": "modular_refinement_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_v1/README.md",
+      "size_bytes": 1979,
+      "sha256": "37c0fcc2a98e632cd5d8278d146f97e184b3f282ac6315f2392233f337c88c5e",
+      "status": "archived_compatibility",
+      "family": "modular_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_v1/common_system.md",
+      "size_bytes": 1757,
+      "sha256": "b8cfc32b87f446ced89da83fd0ad5aef69ee418a116c6ede534816c5204ac2d7",
+      "status": "archived_compatibility",
+      "family": "modular_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_v1/examples_E.md",
+      "size_bytes": 2362,
+      "sha256": "fa04d454914fd85ad422ed40b3e4d3f71027ad87e9a46b1f4808f0cb4e21aebd",
+      "status": "archived_compatibility",
+      "family": "modular_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_v1/generated/direct_llm_modular_000_v1.md",
+      "size_bytes": 2510,
+      "sha256": "45bb324dd1143e1f920e9f8935ed8ecda98c8ebe5a1442ec10f9843b50abdefa",
+      "status": "archived_compatibility",
+      "family": "modular_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_v1/generated/direct_llm_modular_001_v1.md",
+      "size_bytes": 2776,
+      "sha256": "f03d5ad274df8e64b0c555559a412e09e56c59afa3e5ab39693088ebc010913c",
+      "status": "archived_compatibility",
+      "family": "modular_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_v1/generated/direct_llm_modular_010_v1.md",
+      "size_bytes": 6052,
+      "sha256": "de3e33eeec7bedd22bb4df195c8353b15f6ef67dca2f4bd911ee5053cb403305",
+      "status": "archived_compatibility",
+      "family": "modular_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_v1/generated/direct_llm_modular_011_v1.md",
+      "size_bytes": 6318,
+      "sha256": "d71fd965458cc0de8b4d4c5921ad3f905ed3c4b7cdc8ea70ff7955c43d042136",
+      "status": "archived_compatibility",
+      "family": "modular_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_v1/generated/direct_llm_modular_100_v1.md",
+      "size_bytes": 4872,
+      "sha256": "9ce3502ea56c14a58bb39d87ab7b7023c5aca51b65909a515c0244601a5b7fee",
+      "status": "archived_compatibility",
+      "family": "modular_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_v1/generated/direct_llm_modular_101_v1.md",
+      "size_bytes": 5138,
+      "sha256": "00f0ea3fc2ddf2ef7c765a83f05aa4f64eeba89966a2010c8e3a05151a111891",
+      "status": "archived_compatibility",
+      "family": "modular_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_v1/generated/direct_llm_modular_110_v1.md",
+      "size_bytes": 8414,
+      "sha256": "75ce93f718a7d24962a33cef95a91515261d3a69789d64d4728a838670962fd9",
+      "status": "archived_compatibility",
+      "family": "modular_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_v1/generated/direct_llm_modular_111_v1.md",
+      "size_bytes": 8680,
+      "sha256": "38144b7525c9ffddd001a276f6533ac4c35060b7917ae363e56a11c25824e1f3",
+      "status": "archived_compatibility",
+      "family": "modular_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_v1/generated/manifest.json",
+      "size_bytes": 7045,
+      "sha256": "fec71111b3edcd20d15777878e44b110d73fcc558591426b39d8e7c6210e0dd9",
+      "status": "archived_compatibility",
+      "family": "modular_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_v1/output_format_J.md",
+      "size_bytes": 266,
+      "sha256": "aa4ed3db8c8b55090a719467802cc878847b436fab9ec8af4d730dce9e899879",
+      "status": "archived_compatibility",
+      "family": "modular_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_v1/semantic_rules_S.md",
+      "size_bytes": 3542,
+      "sha256": "113037b73485adb071dbfeabc54dfe6906514279c3dd065f72b4eb019d3a0025",
+      "status": "archived_compatibility",
+      "family": "modular_v1"
+    },
+    {
+      "path": "prompts/sun_compat/modular_v1/user_envelope.md",
+      "size_bytes": 102,
+      "sha256": "e8f18096d7260ccd23a6a1ed562b15c861f4e6caf2e5bc7de96a8a23d4e98728",
+      "status": "archived_compatibility",
+      "family": "modular_v1"
+    },
+    {
+      "path": "prompts/sun_compat/plain_v1/README.md",
+      "size_bytes": 2549,
+      "sha256": "e1b3ad5b0a76059bb2c7677743e7909a33fb58242be15a86ff55340ca2602515",
+      "status": "archived_compatibility",
+      "family": "plain_v1"
+    },
+    {
+      "path": "prompts/sun_compat/plain_v1/direct_llm_plain_record_prompt_v1.md",
+      "size_bytes": 17269,
+      "sha256": "eef1b81285db43ab87aba6b76dec276d519fab1b674c455c8d51762946ab3189",
+      "status": "archived_compatibility",
+      "family": "plain_v1"
+    },
+    {
+      "path": "prompts/sun_compat/rule_first_llm_fallback_masked_prompt.md",
+      "size_bytes": 6348,
+      "sha256": "065005189ced3179ff4069d016c7d0ca892ce4992707834e09142efc0472c391",
+      "status": "archived_compatibility",
+      "family": "legacy_standalone"
+    },
+    {
+      "path": "prompts/sun_compat/rule_first_llm_fallback_prompt.md",
+      "size_bytes": 4786,
+      "sha256": "00fe02996914e17f30962147d7a9f2c71a92d2479ba4eff343583a139bb1537b",
+      "status": "archived_compatibility",
+      "family": "legacy_standalone"
+    },
+    {
+      "path": "prompts/sun_compat/simplification_v1/.gitattributes",
+      "size_bytes": 97,
+      "sha256": "8b46d07ff0e3eb6e05c363ab836aa903cc8779cc7fcd387e3bf0c381231ad985",
+      "status": "archived_compatibility",
+      "family": "simplification_v1"
+    },
+    {
+      "path": "prompts/sun_compat/simplification_v1/COMPARISON_EXPLAINED_ZH.md",
+      "size_bytes": 9173,
+      "sha256": "7f67127d735dfc47628b9b1c95686c5db79328134e77971c41747ba81fd0114b",
+      "status": "archived_compatibility",
+      "family": "simplification_v1"
+    },
+    {
+      "path": "prompts/sun_compat/simplification_v1/PROMPT_BILINGUAL_REVIEW.md",
+      "size_bytes": 57883,
+      "sha256": "6ba8ca412bd979c8672dff4b1a262834e3dcc6bd47d4d9741674c55fe2cd32af",
+      "status": "archived_compatibility",
+      "family": "simplification_v1"
+    },
+    {
+      "path": "prompts/sun_compat/simplification_v1/RATIONALE.md",
+      "size_bytes": 16779,
+      "sha256": "b7603ab08052e9ca83ab313996916fc1905e9250871fd737d947ab35ca055e49",
+      "status": "archived_compatibility",
+      "family": "simplification_v1"
+    },
+    {
+      "path": "prompts/sun_compat/simplification_v1/README.md",
+      "size_bytes": 8482,
+      "sha256": "a8169e07b3409bce2d18dc4e5bfabb5c93fe7c3f7712c768a18059d55a524807",
+      "status": "archived_compatibility",
+      "family": "simplification_v1"
+    },
+    {
+      "path": "prompts/sun_compat/simplification_v1/direct_llm_json_light_v1.md",
+      "size_bytes": 16142,
+      "sha256": "f2ab7a283ff3b223a050d8879dcb6a918599795fa45325fbca5c66a663316d3c",
+      "status": "archived_compatibility",
+      "family": "simplification_v1"
+    },
+    {
+      "path": "prompts/sun_compat/simplification_v1/direct_llm_json_semantic_light_v1.md",
+      "size_bytes": 14864,
+      "sha256": "081e849773f513fb19084ce34c5701690eedb3e4c3a6f9e0aa7b196711f4ac2c",
+      "status": "archived_compatibility",
+      "family": "simplification_v1"
+    },
+    {
+      "path": "prompts/sun_compat/simplification_v1/manifest.json",
+      "size_bytes": 12722,
+      "sha256": "dc0cf0f2b32e86820a1b0201c4680d41faccea7b865d483ca011e2ed8a4bb4f4",
+      "status": "archived_compatibility",
+      "family": "simplification_v1"
+    }
+  ],
+  "scope_exclusions": [
+    "prompts/zh_aid/",
+    "prompts/estg150_ai_review/",
+    "docs/agent_prompts/",
+    "Git-ignored/local-only German modality and unified E1-R19 prompts; preserve original historical run bindings, never copy restricted examples into the archive."
+  ]
+}

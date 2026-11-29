@@ -1,10 +1,10 @@
-"""Guarded direct-LLM extraction with a plain model-facing prompt.
+"""Guarded direct-LLM extraction with the shared Part 2 / ablation v6 prompt.
 
-The default plain prompt produces semantic content only. The runner attaches
-record identity and internal metadata, then applies the existing adapters and
-validator. Plain-prompt outputs are development-only until separately evaluated.
-Historical prompts remain selectable for reproducing their recorded recipes;
-their text and processing are preserved. Prompt hashes belong in the manifest.
+The default is the frozen v6 prompt, byte-identical to the E/S/J ablation's
+complete arm (111). Historical compatibility prompts require an explicit
+``--prompt-name``; their text and processing are preserved. The plain variant
+remains development-only and keeps its metadata adapter and output guards.
+See ``prompts/README.md`` and ``prompts/registry.json`` for lifecycle status.
 
 Real API calls require explicit user authorization and ``--allow-llm``.
 No real call is made here.
@@ -39,11 +39,11 @@ from formal_experiment.paths import (
     DEVELOPMENT_DIR,
 )
 
-PROMPTName = PLAIN_PROMPT_NAME
 PROMPT_LEGACY = "direct_llm_sun_record_prompt"
 PROMPT_V3_SNAPSHOT = "direct_llm_sun_record_prompt_v3_2026_07_12"
 PROMPT_V5_FROZEN = "direct_llm_sun_record_prompt_v5_2026_07_29_frozen"
 PROMPT_V6_D1R1 = "direct_llm_sun_record_prompt_v6_d1r1_2026_08_05"
+PROMPTName = PROMPT_V6_D1R1
 PROMPT_SOLCAND_PILOT = "direct_llm_sun_record_prompt_solcand_pilot_2026_08_07"
 SIMPLIFICATION_PROMPT_NAMES = (
     "simplification_v1/direct_llm_json_light_v1",
@@ -51,10 +51,10 @@ SIMPLIFICATION_PROMPT_NAMES = (
 )
 ALLOWED_PROMPT_NAMES = (
     PROMPTName,
+    PLAIN_PROMPT_NAME,
     PROMPT_LEGACY,
     PROMPT_V3_SNAPSHOT,
     PROMPT_V5_FROZEN,
-    PROMPT_V6_D1R1,
     PROMPT_SOLCAND_PILOT,
     *SIMPLIFICATION_PROMPT_NAMES,
 )
@@ -179,7 +179,8 @@ def main() -> int:
         type=str,
         default=PROMPTName,
         choices=ALLOWED_PROMPT_NAMES,
-        help="Prompt file stem to load (allowlisted).",
+        help="Prompt file stem (default: shared Part 2 / E/S/J-111 frozen v6). "
+        "Other allowlisted names are archived compatibility variants, selected explicitly.",
     )
     parser.add_argument(
         "--json-object-response",

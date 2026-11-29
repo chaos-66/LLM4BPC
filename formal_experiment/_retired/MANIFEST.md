@@ -47,3 +47,16 @@
 - 本批状态 `human_review_complete`，`is_gold=false`；不自动补填 5 个空 action、
   8 个空 actor，也不把 10 项 process-only 顺序升级为法规顺序。
 - 本包只供明确的历史追溯，禁止默认搜索、队列扫描、导入或自动恢复。
+
+## 2026-11-30：Part 2 非主线 Prompt 封存
+
+- 用户指定主版本为 Part 2 与最新 E/S/J 消融共用的原版 v6（完整组 `111`）。
+- 归档包：`_retired/prompts/part2_legacy_20261130_v1.zip`；共 79 份此前已被 Git
+  版本化的旧候选、模块、说明和配套清单。包内 `ARCHIVE_MANIFEST.json` 保存原路径、
+  原字节数及 SHA-256；没有加入本机受限情态例句、Gold、预测、凭据或缓存。
+- ZIP SHA-256：`933f4c2c10d5d3d6b523fe05b796a02b6dad331517c87ee4bbd568d9871a9320`。
+- 活动入口为 `prompts/README.md`，生命周期登记为 `prompts/registry.json`。
+  旧文件因冻结 manifest、历史构建器和回归测试仍引用原路径而原位保留兼容副本，
+  字节不改，从常规搜索和活动文件目录排除；不能当作当前候选或新任务入口。
+- 不导入或执行归档包，不把已取消的 Rules+LLM 恢复活动，不改既有运行结果及绑定。
+  德语情态调优和 E1-R19 的本地材料与历史运行单独保留，不复制进本包。

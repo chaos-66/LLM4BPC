@@ -1,10 +1,11 @@
 # 项目逐文件目录
 
-**生成日期**：2026-11-12
-**收录文件**：4799 个（不含 `_retired/`、Git-ignored 本地产物、`.env` 与可再生缓存）
+**生成日期**：2026-11-30
+**收录文件**：4735 个（不含 `_retired/`、Git-ignored 本地产物、`.env` 与可再生缓存）
 **生成命令**：`python formal_experiment/scripts/generate_file_catalog.py`
 
 本文件只收录活动项目文件；归档仅在明确追溯时查阅，不进入默认目录。
+Prompt 主入口见 `prompts/README.md`；`prompts/registry.json` 登记的历史兼容副本不列入活动目录。
 “开发/溯源”表示不能直接用于最终论文表格；“正式区（受门禁）”
 表示只有冻结和运行门禁通过后才能写入。
 
@@ -3880,17 +3881,12 @@
 
 | 文件 | 状态 | 用途 |
 |---|---|---|
+| `prompts/.ignore` | 活动 | 项目文件 |
 | `prompts/estg150_ai_review/internal_sol_full_extract_v1.md` | 活动 | 说明、规范或研究文档 |
 | `prompts/estg150_ai_review/pass_a_blind_review_v1.md` | 活动 | 说明、规范或研究文档 |
 | `prompts/estg150_ai_review/pass_b_adjudicator_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/ablation_v1/direct_llm_barrientos_style_prompt_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/ablation_v1/direct_llm_minimal_prompt_prompt_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/ablation_v1/direct_llm_no_fewshot_prompt_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/ablation_v1/manifest.json` | 活动 | 机器可读配置、数据、事件或产物 |
-| `prompts/sun_compat/ablation_v2/direct_llm_no_explicit_json_contract_prompt_v2.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/ablation_v2/direct_llm_no_semantic_examples_prompt_v2.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/ablation_v2/direct_llm_no_semantic_guidance_prompt_v2.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/ablation_v2/manifest.json` | 活动 | 机器可读配置、数据、事件或产物 |
+| `prompts/README.md` | 活动 | 所在目录的入口说明 |
+| `prompts/registry.json` | 活动 | 机器可读配置、数据、事件或产物 |
 | `prompts/sun_compat/ablation_v2_factorial/direct_llm_v6_000.md` | 活动 | 说明、规范或研究文档 |
 | `prompts/sun_compat/ablation_v2_factorial/direct_llm_v6_001.md` | 活动 | 说明、规范或研究文档 |
 | `prompts/sun_compat/ablation_v2_factorial/direct_llm_v6_010.md` | 活动 | 说明、规范或研究文档 |
@@ -3900,71 +3896,11 @@
 | `prompts/sun_compat/ablation_v2_factorial/direct_llm_v6_110.md` | 活动 | 说明、规范或研究文档 |
 | `prompts/sun_compat/ablation_v2_factorial/direct_llm_v6_111.md` | 活动 | 说明、规范或研究文档 |
 | `prompts/sun_compat/ablation_v2_factorial/manifest.json` | 活动 | 机器可读配置、数据、事件或产物 |
-| `prompts/sun_compat/actor_refinement_v1/direct_llm_actor_baseline_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/actor_refinement_v1/direct_llm_actor_condition_projection_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/actor_refinement_v1/direct_llm_actor_pronoun_policy_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/actor_refinement_v1/direct_llm_actor_role_eligibility_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/actor_refinement_v1/manifest.json` | 活动 | 机器可读配置、数据、事件或产物 |
-| `prompts/sun_compat/actor_refinement_v1/prompt_diff_manifest.json` | 活动 | 机器可读配置、数据、事件或产物 |
 | `prompts/sun_compat/direct_llm_few_shot_fixtures.json` | 活动 | 机器可读配置、数据、事件或产物 |
-| `prompts/sun_compat/direct_llm_sun_record_prompt.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/direct_llm_sun_record_prompt_solcand_pilot_2026_08_07.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/direct_llm_sun_record_prompt_v3_2026_07_12.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/direct_llm_sun_record_prompt_v5_2026_07_29_frozen.md` | 活动 | 说明、规范或研究文档 |
 | `prompts/sun_compat/direct_llm_sun_record_prompt_v6_d1r1_2026_08_05.md` | 活动 | 说明、规范或研究文档 |
 | `prompts/sun_compat/dry_run_back_translation.md` | 活动 | 说明、规范或研究文档 |
 | `prompts/sun_compat/dry_run_six_element.md` | 活动 | 说明、规范或研究文档 |
 | `prompts/sun_compat/dry_run_zh_gloss.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modality_es_minimal_v1/changes.json` | 活动 | 机器可读配置、数据、事件或产物 |
-| `prompts/sun_compat/modular_condition_preservation_v1/generated/direct_llm_condition_preservation_BASE_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_condition_preservation_v1/generated/direct_llm_condition_preservation_RC1_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_condition_preservation_v1/generated/direct_llm_condition_preservation_RC_KEEP_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_condition_preservation_v1/generated/manifest.json` | 活动 | 机器可读配置、数据、事件或产物 |
-| `prompts/sun_compat/modular_condition_preservation_v1/README.md` | 活动 | 所在目录的入口说明 |
-| `prompts/sun_compat/modular_definition_refinement_v1/E_examples_E4_v2.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_definition_refinement_v1/generated/compatibility/direct_llm_definition_COMPAT_R_A_R_C_R_DEF_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_definition_refinement_v1/generated/compatibility/direct_llm_definition_COMPAT_R_A_R_DEF_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_definition_refinement_v1/generated/compatibility/direct_llm_definition_COMPAT_R_C_R_DEF_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_definition_refinement_v1/generated/direct_llm_definition_BASE_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_definition_refinement_v1/generated/direct_llm_definition_R_DEF_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_definition_refinement_v1/generated/manifest.json` | 活动 | 机器可读配置、数据、事件或产物 |
-| `prompts/sun_compat/modular_definition_refinement_v1/README.md` | 活动 | 所在目录的入口说明 |
-| `prompts/sun_compat/modular_refinement_v1/generated/direct_llm_refinement_A_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_refinement_v1/generated/direct_llm_refinement_B_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_refinement_v1/generated/direct_llm_refinement_C_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_refinement_v1/generated/direct_llm_refinement_D_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_refinement_v1/generated/manifest.json` | 活动 | 机器可读配置、数据、事件或产物 |
-| `prompts/sun_compat/modular_refinement_v1/R_A_actor_minimality.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_refinement_v1/R_C_constraint_recall.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_refinement_v1/R_DEF_definition_guidance.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_refinement_v1/README.md` | 活动 | 所在目录的入口说明 |
-| `prompts/sun_compat/modular_v1/common_system.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_v1/examples_E.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_v1/generated/direct_llm_modular_000_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_v1/generated/direct_llm_modular_001_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_v1/generated/direct_llm_modular_010_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_v1/generated/direct_llm_modular_011_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_v1/generated/direct_llm_modular_100_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_v1/generated/direct_llm_modular_101_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_v1/generated/direct_llm_modular_110_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_v1/generated/direct_llm_modular_111_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_v1/generated/manifest.json` | 活动 | 机器可读配置、数据、事件或产物 |
-| `prompts/sun_compat/modular_v1/output_format_J.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_v1/README.md` | 活动 | 所在目录的入口说明 |
-| `prompts/sun_compat/modular_v1/semantic_rules_S.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/modular_v1/user_envelope.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/plain_v1/direct_llm_plain_record_prompt_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/plain_v1/README.md` | 活动 | 所在目录的入口说明 |
-| `prompts/sun_compat/rule_first_llm_fallback_masked_prompt.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/rule_first_llm_fallback_prompt.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/simplification_v1/.gitattributes` | 活动 | 项目文件 |
-| `prompts/sun_compat/simplification_v1/COMPARISON_EXPLAINED_ZH.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/simplification_v1/direct_llm_json_light_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/simplification_v1/direct_llm_json_semantic_light_v1.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/simplification_v1/manifest.json` | 活动 | 机器可读配置、数据、事件或产物 |
-| `prompts/sun_compat/simplification_v1/PROMPT_BILINGUAL_REVIEW.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/simplification_v1/RATIONALE.md` | 活动 | 说明、规范或研究文档 |
-| `prompts/sun_compat/simplification_v1/README.md` | 活动 | 所在目录的入口说明 |
 | `prompts/zh_aid/en_back_translation.md` | 活动 | 说明、规范或研究文档 |
 | `prompts/zh_aid/zh_translation.md` | 活动 | 说明、规范或研究文档 |
 
@@ -4733,6 +4669,7 @@
 | `tests/test_multi_model_stage2.py` | 活动 | Python 实现、脚本或测试 |
 | `tests/test_normalization.py` | 活动 | Python 实现、脚本或测试 |
 | `tests/test_paper_e1_r19_v1.py` | 活动 | Python 实现、脚本或测试 |
+| `tests/test_part2_prompt_registry_v1.py` | 活动 | Python 实现、脚本或测试 |
 | `tests/test_plain_prompt_v1.py` | 活动 | Python 实现、脚本或测试 |
 | `tests/test_prepare_stage3_execution_v4.py` | 活动 | Python 实现、脚本或测试 |
 | `tests/test_project_name_migration.py` | 活动 | Python 实现、脚本或测试 |

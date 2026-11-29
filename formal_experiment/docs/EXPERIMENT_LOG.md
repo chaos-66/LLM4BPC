@@ -6951,3 +6951,31 @@
 - 仍存在 blocker：无
 - 备注：Controls 000/001 exactly reused; complete 111 predictions shared. Verified independent character coverage tallies on 8 arms x 5 span fields, all nine GDPR thresholds against 201 units per method, German counts and all seven artifact hashes. One empty German prediction retained. Public result bundle is aggregate only.
 - 机器实验事件：`docs/EXPERIMENT_EVENTS.jsonl`
+
+## 2026-11-29T17:33:47.355589+00:00 - S2-PROMPT-REGISTRY-V1：统一 Part 2 与 E/S/J 消融主 Prompt，封存其他版本
+
+- 事件类型：变更（`change`）
+- 命令：`python formal_experiment/scripts/record_change.py`
+- 完整性通过：是；正式实验就绪：是
+- 测试：100 passed in 11.53s
+- 测试范围：相关测试（非全量）
+- 测试证据：本次新运行（`fresh_run`）
+- Git：`83e56db1f0611fe16da411023bb345679b0c7cb7`；相关未提交路径：120 个
+- Gold：仅完整性检查读取（`audit_read_only`）；LLM/API：未调用（`not_called`）；产物：新建且未覆盖（`created_no_overwrite`）
+- 仍存在 blocker：无
+- 备注：主入口固定原版 v6（SHA-256 3aa64877…ede895），与完整消融臂111及表I/II提示词副本逐字节一致；通用运行器默认对齐v6。79份此前已版本化的旧候选及配套文件封存，保留原路径历史兼容副本，排除常规搜索和活动目录。归档仅含原已版本化材料，不含本机受限数据。核对默认实际请求与111一致，以及显式plain/simplification和API门禁不变；旧prompt、Gold、预测、结果、冻结manifest原字节不改。只运行具名相关测试，无全量测试及真实API。
+- 机器实验事件：`docs/EXPERIMENT_EVENTS.jsonl`
+
+## 2026-11-29T17:35:50.175256+00:00 - S2-PROMPT-REGISTRY-V1：归档校验兼容 Git 历史换行策略
+
+- 事件类型：变更（`change`）
+- 命令：`python formal_experiment/scripts/record_change.py`
+- 完整性通过：是；正式实验就绪：是
+- 测试：5 passed in 1.16s
+- 测试范围：相关测试（非全量）
+- 测试证据：本次新运行（`fresh_run`）
+- Git：`83e56db1f0611fe16da411023bb345679b0c7cb7`；相关未提交路径：120 个
+- Gold：仅完整性检查读取（`audit_read_only`）；LLM/API：未调用（`not_called`）；产物：新建且未覆盖（`created_no_overwrite`）
+- 仍存在 blocker：无
+- 备注：此前7个相关测试文件100项均通过，生产实现未再修改。提交前发现4份旧兼容文本的Git blob与Windows工作区换行不同；归档测试只对ZIP原始字节执行已记录SHA-256校验，并确认兼容源路径存在，避免将Git换行转换误判为归档损坏。原98份prompt字节仍与任务开始时快照完全一致，主版本及所有八臂继续按冻结原始SHA-256校验。仅复核本次调整的5项归档/默认请求检查，不重复其余95项、不跑全量。
+- 机器实验事件：`docs/EXPERIMENT_EVENTS.jsonl`

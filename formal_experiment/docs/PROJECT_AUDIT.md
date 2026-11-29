@@ -1,6 +1,6 @@
 # 项目实时状态（兼容文件名 PROJECT_AUDIT.md）
 
-**更新时间**：2026-11-12
+**更新时间**：2026-11-30
 **唯一活动目录**：`formal_experiment/`  
 **完整路线**：`docs/MASTER_PIPELINE.md`  
 **机器事实源**：`python formal_experiment/scripts/audit_project.py`（自动完整性检查）  
@@ -13,6 +13,20 @@ Part 1/2/3 工作分解、依赖和完成定义不在这里重复，统一见主
 Sun 指 Sun et al. (2024) 的本地独立重建，历史名称 Rules-Only 对应
 `sun_rule_only` / B0。以下活动说明按当前名称阅读；冻结报告、源码与历史
 事件保持原字节。本次纯命名调整不改变本页任务状态、结果或实验授权。
+
+## S2-PROMPT-REGISTRY-V1：Part 2 / 消融统一主 Prompt（2026-11-30）
+
+主入口已统一为**原版 v6 / 完整组 `111`**，通用运行器默认选择 v6。
+与表 I、表 II 完整提示词冻结副本逐字节一致，SHA-256 `3aa64877…ede895`。
+[唯一 Prompt 入口](../prompts/README.md) · [机器版本登记](../prompts/registry.json)。
+其余 79 份已版本化候选及配套文件已保存哈希归档；为保持旧实验引用，原位保留
+历史兼容副本，但从常规搜索和活动文件目录排除。历史指标及模型/数据绑定不改，
+E1-R19 和德语情态调优不覆盖本次选择，真实 API 调用 0 次。
+
+实现及离线验收通过：快速完整性检查通过，7 个具名测试文件共 **100 passed**
+（11.53 秒，相关测试，非全量）；默认请求的 system/user 消息与消融 `111` 一致，
+98 份原有版本化 prompt 资产的字节全部未变。归档校验和活动目录检查通过，
+变更事件已追加到 EXPERIMENT_EVENTS / EXPERIMENT_LOG；本任务使用独立 scoped Git 检查点。
 
 ## GDPR-33 原版 v6 E/S/J Prompt 消融（2026-11-30）
 
