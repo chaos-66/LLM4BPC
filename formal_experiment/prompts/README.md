@@ -4,9 +4,8 @@
 **LLM-SE 合规语义抽取提示词**（LLM-SE Semantic Extraction Prompt），完整组为 `111`。
 以实验绑定和文件 SHA-256 识别版本，不按修改时间、文件内标题或试验分数选版本。
 
-**论文最终 Prompt**：[LLM-SE_论文最终Prompt.md](LLM-SE_论文最终Prompt.md)。
-最新 CSCWD 论文的 GDPR-33 主实验使用完整组 `111`。文档按调用顺序给出系统消息和用户消息模板，并在用户消息中展开全部六个示例。
-[冻结源文件副本](LLM-SE_合规语义抽取提示词.md) 保留加载器读取的原始 Markdown 和历史文件头。
+[LLM-SE 合规语义抽取提示词](LLM-SE_合规语义抽取提示词.md) 按 Base、E、S、J 四层组织。使用模板时，将 `{sample_id}`、`{source_text}` 替换为样本标识和原文，将 `{schema_source}` 统一替换为登记在 `registry.json` 的 `primary.prompt_document.schema_source` 值。
+GDPR-33 实验中实际调用的冻结原文见下表。
 
 | 用途 | 唯一来源 | 说明 |
 |---|---|---|
