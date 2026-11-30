@@ -26,6 +26,8 @@ LLM-SE 完整组 `111` 输出做一组离线评价。Position 在五个有证据
 
 DoD：复现原表全部数值，交付两个新增项目的 P/R/F1，保留标注来源、计数和运行清单。
 Relation 以用户逐条确认的两类关系为评估参考，空关系需明确确认。当前状态见 PROJECT_AUDIT。
+[完整表 I](../outputs/reports/gdpr33_table1_structure_v1/complete.md) ·
+[运行清单与计数](../outputs/reports/gdpr33_table1_structure_v1/complete.json)。
 
 ## PW8 / GDPR33-FIG3-V1：Fig. 3 对齐当前完整提示词结果（2026-11-30）
 

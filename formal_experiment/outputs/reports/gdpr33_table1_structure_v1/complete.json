@@ -1,0 +1,249 @@
+{
+  "run_id": "gdpr33_table1_structure_v1_complete",
+  "scope": "33 GDPR development requirements",
+  "status": "completed",
+  "command": "python -B formal_experiment/scripts/score_gdpr33_table1_structure_v1.py --relations formal_experiment/outputs/development/human_review/gdpr33_table1_structure_v1_relation_review.md",
+  "real_api_calls": 0,
+  "source_prediction_arm": {
+    "Sun": "frozen native records",
+    "LLM-SE": "111"
+  },
+  "input_sha256": {
+    "outputs/reports/gdpr33_part2_comparison_v1.json": "3090c068aedd2fc57fcc5b43fa86013699bf4320b5487196869a33e85e9d89d4",
+    "outputs/reports/gdpr33_v6_prompt_ablation_v1_manifest.json": "c06494fdb6fda81d6175f608712846d3b71afc7636dbf03ebedcbaae92fd5451",
+    "paper_experiments/04_gdpr_table_III_and_fig3/requirements_33.json": "263ac8bb7b2630d82e6ebfdca60c16efd367e8e0171317fd00a015263e617eef",
+    "outputs/development/gdpr33_part2_comparison_v1/reference_projection.json": "cc09bb0bb98f4fbc3d946aedf4a89534ba7417e967a48d6349a6b25890cb4deb",
+    "paper_experiments/04_gdpr_table_III_and_fig3/native_CR_records/Sun.jsonl": "b6561ad1a18e395393d35cb138343e7d92992192f7acb7d2caff974d497a7934",
+    "outputs/development/gdpr33_v6_prompt_ablation_v1/local_only/canonical_predictions.json": "02462d5f8afa2978f991bd8be395e2e59018801975a0583a03af6324eca5b4ba",
+    "outputs/development/human_review/gdpr33_table1_structure_v1_relation_review.md": "880bc81e80c9e46007ca9093cb8fa79bf17826c53d1e79b25c4fb4e8b89beebb"
+  },
+  "evaluator_lf_sha256": "a2fef96be8ec8988093d0c06c13c6da7026c76f593527014a0a5084a200f7027",
+  "methods": {
+    "Sun": {
+      "modality": {
+        "predicted": 34,
+        "reference": 36,
+        "matched_predictions": 30,
+        "matched_reference": 30,
+        "precision": 0.8823529411764706,
+        "recall": 0.8333333333333334,
+        "f1": 0.8571428571428571
+      },
+      "actor": {
+        "ground_truth": 37,
+        "extracted": 30,
+        "matched_predictions": 23,
+        "matched_ground_truth": 24,
+        "misclassified": 7,
+        "missed": 13,
+        "precision": 0.7666666666666667,
+        "recall": 0.6486486486486487,
+        "f1": 0.7027371101209422
+      },
+      "action": {
+        "ground_truth": 41,
+        "extracted": 41,
+        "matched_predictions": 32,
+        "matched_ground_truth": 31,
+        "misclassified": 9,
+        "missed": 10,
+        "precision": 0.7804878048780488,
+        "recall": 0.7560975609756098,
+        "f1": 0.7680991095625243
+      },
+      "condition": {
+        "ground_truth": 31,
+        "extracted": 50,
+        "matched_predictions": 27,
+        "matched_ground_truth": 28,
+        "misclassified": 23,
+        "missed": 3,
+        "precision": 0.54,
+        "recall": 0.9032258064516129,
+        "f1": 0.6759052302190433
+      },
+      "constraint": {
+        "ground_truth": 31,
+        "extracted": 68,
+        "matched_predictions": 27,
+        "matched_ground_truth": 28,
+        "misclassified": 41,
+        "missed": 3,
+        "precision": 0.39705882352941174,
+        "recall": 0.9032258064516129,
+        "f1": 0.5516234950747901
+      },
+      "exception": {
+        "ground_truth": 6,
+        "extracted": 7,
+        "matched_predictions": 5,
+        "matched_ground_truth": 5,
+        "misclassified": 2,
+        "missed": 1,
+        "precision": 0.7142857142857143,
+        "recall": 0.8333333333333334,
+        "f1": 0.7692307692307692
+      },
+      "overall": {
+        "predicted": 230,
+        "reference": 182,
+        "matched_predictions": 144,
+        "matched_reference": 146,
+        "precision": 0.6260869565217392,
+        "recall": 0.8021978021978022,
+        "f1": 0.7032849401217637
+      },
+      "position": {
+        "predicted": 196,
+        "reference": 146,
+        "matched_predictions": 55,
+        "matched_reference": 55,
+        "precision": 0.28061224489795916,
+        "recall": 0.3767123287671233,
+        "f1": 0.3216374269005848
+      },
+      "relation": {
+        "predicted": 26,
+        "reference": 43,
+        "matched_predictions": 0,
+        "matched_reference": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "relation_by_type": {
+        "actor_action": {
+          "predicted": 26,
+          "reference": 40,
+          "matched_predictions": 0,
+          "matched_reference": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "action_order": {
+          "predicted": 0,
+          "reference": 3,
+          "matched_predictions": 0,
+          "matched_reference": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "LLM-SE": {
+      "modality": {
+        "predicted": 33,
+        "reference": 36,
+        "matched_predictions": 30,
+        "matched_reference": 30,
+        "precision": 0.9090909090909091,
+        "recall": 0.8333333333333334,
+        "f1": 0.8695652173913043
+      },
+      "actor": {
+        "ground_truth": 37,
+        "extracted": 34,
+        "matched_predictions": 32,
+        "matched_ground_truth": 32,
+        "misclassified": 2,
+        "missed": 5,
+        "precision": 0.9411764705882353,
+        "recall": 0.8648648648648649,
+        "f1": 0.9014084507042254
+      },
+      "action": {
+        "ground_truth": 41,
+        "extracted": 44,
+        "matched_predictions": 42,
+        "matched_ground_truth": 39,
+        "misclassified": 2,
+        "missed": 2,
+        "precision": 0.9545454545454546,
+        "recall": 0.9512195121951219,
+        "f1": 0.9528795811518325
+      },
+      "condition": {
+        "ground_truth": 31,
+        "extracted": 26,
+        "matched_predictions": 24,
+        "matched_ground_truth": 27,
+        "misclassified": 2,
+        "missed": 4,
+        "precision": 0.9230769230769231,
+        "recall": 0.8709677419354839,
+        "f1": 0.8962655601659751
+      },
+      "constraint": {
+        "ground_truth": 31,
+        "extracted": 47,
+        "matched_predictions": 27,
+        "matched_ground_truth": 26,
+        "misclassified": 20,
+        "missed": 5,
+        "precision": 0.574468085106383,
+        "recall": 0.8387096774193549,
+        "f1": 0.6818844099077224
+      },
+      "exception": {
+        "ground_truth": 6,
+        "extracted": 7,
+        "matched_predictions": 5,
+        "matched_ground_truth": 5,
+        "misclassified": 2,
+        "missed": 1,
+        "precision": 0.7142857142857143,
+        "recall": 0.8333333333333334,
+        "f1": 0.7692307692307692
+      },
+      "overall": {
+        "predicted": 191,
+        "reference": 182,
+        "matched_predictions": 160,
+        "matched_reference": 159,
+        "precision": 0.837696335078534,
+        "recall": 0.8736263736263736,
+        "f1": 0.8552841701827228
+      },
+      "position": {
+        "predicted": 158,
+        "reference": 146,
+        "matched_predictions": 101,
+        "matched_reference": 101,
+        "precision": 0.6392405063291139,
+        "recall": 0.6917808219178082,
+        "f1": 0.6644736842105263
+      },
+      "relation": {
+        "predicted": 40,
+        "reference": 43,
+        "matched_predictions": 21,
+        "matched_reference": 21,
+        "precision": 0.525,
+        "recall": 0.4883720930232558,
+        "f1": 0.5060240963855422
+      },
+      "relation_by_type": {
+        "actor_action": {
+          "predicted": 40,
+          "reference": 40,
+          "matched_predictions": 21,
+          "matched_reference": 21,
+          "precision": 0.525,
+          "recall": 0.525,
+          "f1": 0.525
+        },
+        "action_order": {
+          "predicted": 0,
+          "reference": 3,
+          "matched_predictions": 0,
+          "matched_reference": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    }
+  }
+}
