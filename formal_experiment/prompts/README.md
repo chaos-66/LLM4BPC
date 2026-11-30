@@ -4,6 +4,9 @@
 **LLM-SE 合规语义抽取提示词**（LLM-SE Semantic Extraction Prompt），完整组为 `111`。
 以实验绑定和文件 SHA-256 识别版本，不按修改时间、文件内标题或试验分数选版本。
 
+正式文档：[LLM-SE_合规语义抽取提示词.md](LLM-SE_合规语义抽取提示词.md)。
+此文件按固定名称保存运行器默认加载的完整英文原文，包括系统提示词、用户输入模板和六个示例。
+
 | 用途 | 唯一来源 | 说明 |
 |---|---|---|
 | Part 2 完整提示词 | [LLM-SE 合规语义抽取提示词](sun_compat/direct_llm_sun_record_prompt_v6_d1r1_2026_08_05.md) | 通用运行器 `scripts/run_direct_llm.py` 的默认值 |
