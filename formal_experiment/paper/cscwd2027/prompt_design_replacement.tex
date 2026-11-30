@@ -1,0 +1,50 @@
+% PW3: purpose and rationale of the LLM-SE prompt design.
+% Target: the user-supplied six-page CSCWD manuscript, Section III.B, page 3.
+% Replace only the paragraph beginning "Prompt Design." and ending
+% "without changing the extraction task or schema." with the prose below.
+% The PDF, experimental prompt, predictions, tables, and results are unchanged.
+%
+% Manuscript source:
+% C:/Users/hyc/Downloads/2027_CSCWD_LLM-Based Semantic Extraction for Design-Time Business Process Compliance Checking.pdf
+% PDF SHA-256: e9ba9fae3452b6f77e47ac68ad8f059c1928b003e8f6e664cb3038072b424379
+% Prompt source (relative to formal_experiment/):
+% prompts/sun_compat/direct_llm_sun_record_prompt_v6_d1r1_2026_08_05.md
+% Identical full ablation arm: prompts/sun_compat/ablation_v2_factorial/direct_llm_v6_111.md
+% Prompt SHA-256: 3aa64877cd4c4dae9f13cb40d102c3c9b04cc9bee5d478c34ad04621c0ede895
+%
+% Editorial rationale (design intentions, not measured component benefits):
+% Base: preserve the task/interface and make extraction traceable to source text.
+% E: demonstrate text-to-record mapping with the six existing synthetic examples.
+% S: make semantic interpretation and field-boundary decisions explicit.
+% J: constrain response formatting for programmatic parsing and validation.
+% Modular organization: compare E/S/J combinations under the same task/schema.
+% The supplied manuscript's Table III reports mixed component effects; do not
+% claim that each component improves accuracy or that E+S+J is optimal.
+% Existing report metrics must not be substituted for the manuscript's metrics.
+
+\textbf{Prompt Design.}
+We design the prompt to produce Rule Records with explicit semantic categories,
+traceable source spans, and relations usable by downstream checking.
+The shared base layer fixes the extraction task and target schema, restricts
+semantic evidence to the input requirement, and specifies position and relation
+requirements. Its purpose is to keep extracted information grounded in the
+source text and maintain a common output interface across prompt configurations.
+
+The three configurable components address different aspects of this task.
+Component \(E\) (Semantic Examples) provides six synthetic worked examples to
+demonstrate how regulatory expressions map to semantic concepts, positions,
+and relations. Cases such as passive clauses without an explicit actor and
+conditions containing constraints make the expected representation concrete.
+Component \(S\) (Semantic Guidance) states interpretation and span-boundary
+rules to reduce ambiguity between semantic categories. In particular, it
+distinguishes conditions that activate a rule, constraints on an applicable
+action, and exceptions to the rule, and instructs the model to keep these
+separate from the action span. Component \(J\) (Output Discipline) adds explicit
+JSON and output-format restrictions to make responses suitable for automatic
+parsing and validation, including instructions to omit explanatory text.
+
+This separation allows us to examine the effects of examples, semantic
+guidance, and output restrictions, including their combinations, while holding
+the extraction task and schema fixed. Their intended purposes motivate the
+design; their effects on extraction quality are evaluated in the prompt
+ablation experiment.
