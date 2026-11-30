@@ -82,11 +82,60 @@ class ReviewSheet:
         self.rows = rows
 
 
+class RelationChoices(ttk.LabelFrame):
+    def __init__(self, parent, label, no_choices):
+        super().__init__(parent, text=label, padding=8)
+        self.no_choices = no_choices
+        self.choices = ttk.Frame(self)
+        self.choices.pack(fill="x", expand=True, anchor="nw")
+        self.empty = tk.BooleanVar(self)
+        ttk.Checkbutton(self, text="确认无关系", variable=self.empty,
+                        command=self.select_empty).pack(anchor="w", pady=(8, 2))
+        self.status = ttk.Label(self)
+        self.status.pack(anchor="w")
+        self.options = {}
+
+    def show(self, candidates, value):
+        for widget in self.choices.winfo_children():
+            widget.destroy()
+        current = value.split(", ")
+        self.options = {pair: tk.BooleanVar(self, value=pair in current) for pair in candidates}
+        for pair, selected in self.options.items():
+            ttk.Checkbutton(self.choices, text=pair.replace(" > ", " → "), variable=selected,
+                            command=self.select_pair).pack(anchor="w")
+        if not candidates:
+            ttk.Label(self.choices, text=self.no_choices, wraplength=230).pack(anchor="w")
+        self.empty.set(value == "-")
+        self.update_status()
+
+    def select_empty(self):
+        if self.empty.get():
+            for selected in self.options.values():
+                selected.set(False)
+        self.update_status()
+
+    def select_pair(self):
+        self.empty.set(False)
+        self.update_status()
+
+    def update_status(self):
+        count = sum(selected.get() for selected in self.options.values())
+        status = f"已选 {count} 项" if count else scoring.PENDING
+        if self.empty.get():
+            status = "已确认无关系"
+        self.status.configure(text=status)
+
+    def value(self):
+        if self.empty.get():
+            return "-"
+        return ", ".join(pair for pair, selected in self.options.items() if selected.get()) or scoring.PENDING
+
+
 def run(window, rules, reference, sheet):
     index = next((i for i, row in enumerate(sheet.rows) if scoring.PENDING in row), 0)
     window.title("GDPR-33 关系标注")
-    window.geometry("920x705")
-    window.minsize(650, 575)
+    window.geometry("920x650")
+    window.minsize(650, 570)
     panel = ttk.Frame(window, padding=16)
     panel.pack(fill="both", expand=True)
     heading = ttk.Label(panel, font=("Microsoft YaHei UI", 14, "bold"))
@@ -95,28 +144,17 @@ def run(window, rules, reference, sheet):
     source_box.pack(fill="both", expand=True)
     source_box.tag_configure("label", font=("Microsoft YaHei UI", 10, "bold"))
 
+    ttk.Label(panel, text="在下方勾选成立的关系，可多选。拿不准或缺少主体、动作时，可先留待标注。",
+              wraplength=600).pack(anchor="w", pady=(10, 0))
     groups = ttk.Frame(panel)
-    groups.pack(fill="x", pady=9)
-    lists, empty_flags = [], []
-    for kind, label in enumerate(scoring.REVIEW_LABELS.values()):
-        group = ttk.LabelFrame(groups, text=label, padding=8)
-        group.grid(row=0, column=kind, sticky="nsew", padx=(0, 8) if kind == 0 else 0)
-        groups.columnconfigure(kind, weight=1, uniform="relation")
-        box = tk.Listbox(group, selectmode="multiple", exportselection=False, height=5, font=("Segoe UI", 11))
-        scrollbar = ttk.Scrollbar(group, orient="vertical", command=box.yview)
-        box.configure(yscrollcommand=scrollbar.set)
-        box.grid(row=0, column=0, sticky="ew")
-        scrollbar.grid(row=0, column=1, sticky="ns")
-        group.columnconfigure(0, weight=1)
-        empty = tk.BooleanVar(window)
-        ttk.Checkbutton(group, text="确认无关系", variable=empty,
-                        command=lambda b=box: b.selection_clear(0, "end")).grid(row=1, column=0, sticky="w", pady=(6, 0))
-        box.bind("<<ListboxSelect>>", lambda _, b=box, v=empty: v.set(False) if b.curselection() else None)
-        lists.append(box)
-        empty_flags.append(empty)
+    groups.pack(fill="x", pady=8)
+    no_choices = ("现有标注无法组成主体—动作对。", "现有标注少于两个动作，无法组成先后对。")
+    relation_fields = [RelationChoices(groups, label, note)
+                       for label, note in zip(scoring.REVIEW_LABELS.values(), no_choices)]
+    for column, field in enumerate(relation_fields):
+        groups.columnconfigure(column, weight=1, uniform="relation")
+        field.grid(row=0, column=column, sticky="nsew", padx=(0, 8) if column == 0 else 0)
 
-    ttk.Label(panel, text="点击成立的编号组合，可多选。拿不准可留空，普通 and 不自动算先后。",
-              wraplength=600).pack(anchor="w", pady=(0, 8))
     footer = ttk.Frame(panel)
     footer.pack(fill="x")
     progress = ttk.Label(footer)
@@ -137,26 +175,16 @@ def run(window, rules, reference, sheet):
             source_box.insert("end", f"{source[start:end]}  [{start}, {end})\n")
         source_box.configure(state="disabled")
         source_box.yview_moveto(0)
-        for box, empty, candidates, value in zip(lists, empty_flags, choices_for(endpoints), sheet.rows[index]):
-            box.delete(0, "end")
-            if candidates:
-                box.insert("end", *[pair.replace(" > ", " → ") for pair in candidates])
-            for i, pair in enumerate(candidates):
-                if pair in value.split(", "):
-                    box.selection_set(i)
-            empty.set(value == "-")
+        for field, candidates, value in zip(relation_fields, choices_for(endpoints), sheet.rows[index]):
+            field.show(candidates, value)
         previous.configure(state="normal" if index else "disabled")
         next_button.configure(text="保存" if index == len(rules) - 1 else "保存并下一条")
         labelled = sum(scoring.PENDING not in row for row in sheet.rows)
         progress.configure(text=f"已完成 {labelled} / {len(rules)} 条")
 
     def save():
-        values = []
-        for box, empty in zip(lists, empty_flags):
-            selected = [box.get(i).replace(" → ", " > ") for i in box.curselection()]
-            values.append("-" if empty.get() else ", ".join(selected) or scoring.PENDING)
         try:
-            sheet.save(index, values)
+            sheet.save(index, [field.value() for field in relation_fields])
         except (OSError, ValueError) as error:
             messagebox.showerror("保存失败", str(error), parent=window)
             return False
