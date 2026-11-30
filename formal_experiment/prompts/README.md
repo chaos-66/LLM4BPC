@@ -1,15 +1,14 @@
 # LLM-SE 合规语义抽取提示词
 
-按 2026-11-30 用户决定，Part 2 与 E/S/J 消融共用的主提示词统一命名为
-**LLM-SE 合规语义抽取提示词**（LLM-SE Semantic Extraction Prompt），完整组为 `111`。
-以实验绑定和文件 SHA-256 识别版本，不按修改时间、文件内标题或试验分数选版本。
+项目提示词统一指向 [LLM-SE 合规语义抽取提示词](LLM-SE_合规语义抽取提示词.md)，按 Base、E、S、J 四层组织。使用模板时，将 `{sample_id}`、`{source_text}` 替换为样本标识和原文，将 `{schema_source}` 统一替换为登记在 `registry.json` 的 `primary.prompt_document.schema_source` 值。
 
-[LLM-SE 合规语义抽取提示词](LLM-SE_合规语义抽取提示词.md) 按 Base、E、S、J 四层组织。使用模板时，将 `{sample_id}`、`{source_text}` 替换为样本标识和原文，将 `{schema_source}` 统一替换为登记在 `registry.json` 的 `primary.prompt_document.schema_source` 值。
-GDPR-33 实验中实际调用的冻结原文见下表。
+## 实验版本与归档
+
+Part 2 与 GDPR-33 消融完整组 `111` 使用同一份冻结源文件，按实验绑定和文件 SHA-256 识别。
 
 | 用途 | 唯一来源 | 说明 |
 |---|---|---|
-| Part 2 完整提示词 | [LLM-SE 合规语义抽取提示词](sun_compat/direct_llm_sun_record_prompt_v6_d1r1_2026_08_05.md) | 通用运行器 `scripts/run_direct_llm.py` 的默认值 |
+| 复现实验调用 | [运行器加载的冻结原文](sun_compat/direct_llm_sun_record_prompt_v6_d1r1_2026_08_05.md) | 通用运行器 `scripts/run_direct_llm.py` 的默认值 |
 | 消融提示词 | [E/S/J 八组及清单](sun_compat/ablation_v2_factorial/) | 位序为 E、S、J；`111` 是完整组 |
 | 版本、哈希与归档登记 | [registry.json](registry.json) | 区分主版本、消融臂、辅助材料和历史兼容副本 |
 

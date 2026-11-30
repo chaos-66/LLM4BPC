@@ -2,6 +2,13 @@
 
 All active experiment changes must be made inside `formal_experiment/`.
 
+## 项目提示词
+
+本工作区的每个对话提到项目的 Prompt 或提示词时，都直接指向
+[LLM-SE 合规语义抽取提示词](formal_experiment/prompts/LLM-SE_合规语义抽取提示词.md)。
+展示、解释、翻译或引用提示词时，以该文件的 Base、E、S、J 四层为准。
+只有用户明确要求对比版本、查看消融变体或追溯实验原文时，才另外引用对应材料，并说明它与该提示词的关系。
+
 ## Mandatory Git Checkpoints
 
 This section is a persistent instruction for every new conversation and every

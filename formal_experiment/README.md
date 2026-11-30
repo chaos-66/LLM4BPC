@@ -2,10 +2,8 @@
 
 ## 当前 Prompt
 
-**主提示词统一命名为“LLM-SE 合规语义抽取提示词”，Part 2 与最新 E/S/J 消融完整组 `111` 共用。**
-[Prompt 主入口与归档说明](prompts/README.md) · [完整提示词](prompts/sun_compat/direct_llm_sun_record_prompt_v6_d1r1_2026_08_05.md) · [八组消融](prompts/sun_compat/ablation_v2_factorial/) · [版本登记](prompts/registry.json)。
-通用运行器默认选择该提示词。其他已版本化的 Part 2 候选已封存；原路径仅作历史兼容，
-不列入活动目录。冻结提示词、预测、结果和 manifest 保留原字节。
+查看或引用项目提示词，请打开 [LLM-SE 合规语义抽取提示词](prompts/LLM-SE_合规语义抽取提示词.md)。文档按 Base、E、S、J 四层组织。
+Part 2 与 E/S/J 消融完整组 `111` 的运行来源见[版本与归档说明](prompts/README.md)。
 
 ## 论文主实验
 
