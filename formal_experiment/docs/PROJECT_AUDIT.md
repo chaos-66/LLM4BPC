@@ -14,7 +14,7 @@ Sun 指 Sun et al. (2024) 的本地独立重建，历史名称 Rules-Only 对应
 `sun_rule_only` / B0。以下活动说明按当前名称阅读；冻结报告、源码与历史
 事件保持原字节。本次纯命名调整不改变本页任务状态、结果或实验授权。
 
-## PW8 / GDPR33-TABLE1-STRUCTURE-V1：Position 与 Relation 评分完成（2026-11-30）
+## PW8 / GDPR33-TABLE1-STRUCTURE-V2：Relation 按端点重叠复算（2026-11-30）
 
 已用同一批 GDPR-33 预测复现截图中的原六要素及 Overall F1。Position 的 P/R/F1
 为 Sun 0.2806/0.3767/0.3216、LLM-SE 0.6392/0.6918/0.6645。补充评价使用完整组
@@ -22,15 +22,16 @@ Sun 指 Sun et al. (2024) 的本地独立重建，历史名称 Rules-Only 对应
 重叠，§3.1 定义 3 的 Rule Record 包含主体—动作映射及动作先后。
 
 已用 [Relation 标注程序](../scripts/launch_gdpr33_relation_review.cmd) 保存的 33 条用户标注
-完成离线评分，参考含 40 条主体—动作关系及 3 条动作先后关系。Sun 的 Relation P/R/F1
-为 0.0000/0.0000/0.0000，输出的 26 条关系均未满足类型、方向及两端原文边界精确匹配。
-LLM-SE 的 Relation P/R/F1 为 0.5250/0.4884/0.5060，40 条输出中命中 21 条。两组的
-已存输出均无动作先后关系。独立复算核对了两类边计数与所有原有表格数值。
+完成离线复算，参考含 40 条主体—动作关系及 3 条动作先后关系。按用户决定，同一法规中，
+同类同向边的两个对应端点各有字符重叠即匹配，Precision 和 Recall 分别统计有匹配的预测边
+和标注边。Sun 的 Relation P/R/F1 为 0.8462/0.5116/0.6377，命中预测边 22/26，覆盖标注边
+22/43。LLM-SE 为 0.9000/0.7209/0.8006，命中预测边 36/40，覆盖标注边 31/43。
+两组已存输出均无动作先后关系。
 
 [Sun 作者稿对应文字](../../references/papers/extracted/sun_2024_full_text.txt#L167) ·
 [正式发表记录](https://link.springer.com/article/10.1007/s11227-023-05626-0)。
-[完整表 I](../outputs/reports/gdpr33_table1_structure_v1/complete.md) ·
-[运行清单与计数](../outputs/reports/gdpr33_table1_structure_v1/complete.json)。
+[完整表 I](../outputs/reports/gdpr33_table1_structure_v2/table_I.md) ·
+[运行清单与计数](../outputs/reports/gdpr33_table1_structure_v2/manifest.json)。
 
 ## PW8 / GDPR33-FIG3-V1：Fig. 3 与当前完整组 111 同步（2026-11-30）
 

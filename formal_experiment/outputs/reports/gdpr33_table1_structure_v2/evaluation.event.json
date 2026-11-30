@@ -1,0 +1,60 @@
+{
+  "local_event_sha256": "e0506e451796dff801bd3af28ff2711e2f5d7b2b88fd6edb1ca65ad2ba7aab17",
+  "workspace_changed_path_count": 111,
+  "event": {
+    "blocker_codes": [],
+    "command": "python formal_experiment/scripts/record_change.py",
+    "event_type": "experiment_run",
+    "experiment": {
+      "manifests": [
+        "outputs/reports/gdpr33_table1_structure_v2/manifest.json"
+      ],
+      "method": "sun_rule_only,direct_llm",
+      "result_summary": "Sun Relation P/R/F1=0.8462/0.5116/0.6377，LLM-SE=0.9000/0.7209/0.8006；33 条已标注法规，参考 43 条关系。",
+      "run_command": "python -B -X utf8 formal_experiment/scripts/score_gdpr33_table1_structure_v2.py",
+      "run_id": "gdpr33_table1_structure_v2",
+      "stage": "stage2",
+      "status": "succeeded"
+    },
+    "final_experiment_ready": true,
+    "git_commit": "a21c049c18c0f190083fe5e847e330c642c0f07c",
+    "git_dirty": true,
+    "integrity_pass": true,
+    "notes": "类型、方向和两个端点字符重叠均需一致；按原语义短语的规则独立统计有重叠的预测边和参考边。复用冻结预测、原标注及其哈希。验证边界相接、关系方向、跨法规和多重覆盖；核对表 I 原有数值。",
+    "purpose": "PW8 / GDPR33-TABLE1-STRUCTURE-V2：按用户指定的端点重叠口径复算 Relation",
+    "safety": {
+      "artifacts": "created_no_overwrite",
+      "gold": "audit_read_only",
+      "llm_api": "not_called"
+    },
+    "schema_version": "1.0",
+    "test_command": [
+      "D:\\environment\\Python\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp",
+      "D:\\Paper\\experiment\\LLM4BPC\\formal_experiment\\.tmp\\record-focused-obq65r0q\\pytest",
+      "tests/test_gdpr33_table1_structure_v2.py",
+      "tests/test_gdpr33_table1_structure_v1.py",
+      "tests/test_gdpr33_relation_review.py"
+    ],
+    "test_returncode": 0,
+    "test_scope": "focused",
+    "test_source": "fresh_run",
+    "test_summary": "10 passed in 0.69s",
+    "test_targets": [
+      "tests/test_gdpr33_table1_structure_v2.py",
+      "tests/test_gdpr33_table1_structure_v1.py",
+      "tests/test_gdpr33_relation_review.py"
+    ],
+    "timestamp_utc": "2026-11-30T06:10:04.576222+00:00",
+    "warning_codes": [
+      "sun_original_code_unavailable",
+      "review_aids_zh_not_generated",
+      "estg_reconstruction_development_only"
+    ]
+  }
+}

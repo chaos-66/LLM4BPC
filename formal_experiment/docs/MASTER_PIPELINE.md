@@ -17,17 +17,19 @@
 > `docs/PROJECT_AUDIT.md` 只记录实时进度；不要再创建新的日期版
 > `STATUS_*`、`HANDOFF_*` 或平行路线文档。
 
-## PW8 / GDPR33-TABLE1-STRUCTURE-V1：Table I 补充 Position 与 Relation（2026-11-30）
+## PW8 / GDPR33-TABLE1-STRUCTURE-V2：Table I 补充 Position 与 Relation（2026-11-30）
 
 在截图对应的 GDPR-33 开发集上，用同一批法规、已审核六要素及已保存的 Sun 和
 LLM-SE 完整组 `111` 输出做一组离线评价。Position 在五个有证据跨度的字段上按来源
-字符边界做一对一精确匹配。Relation 在每条法规内按类型、方向及两端原文边界匹配，
-汇总主体—动作与动作先后两类边。Overall F1 沿用截图中的六要素合并口径。
+字符边界做一对一精确匹配。按用户决定，Relation 与语义短语采用一致的重叠口径。
+同一法规内，类型及方向一致且两个对应端点分别存在字符重叠时计为匹配。Precision 计算
+有匹配的预测边占比，Recall 计算有匹配的标注边占比。Relation 汇总主体—动作与动作先后两类边。
+Overall F1 沿用截图中的六要素合并口径。
 
 DoD：复现原表全部数值，交付两个新增项目的 P/R/F1，保留标注来源、计数和运行清单。
 Relation 以用户逐条确认的两类关系为评估参考，空关系需明确确认。当前状态见 PROJECT_AUDIT。
-[完整表 I](../outputs/reports/gdpr33_table1_structure_v1/complete.md) ·
-[运行清单与计数](../outputs/reports/gdpr33_table1_structure_v1/complete.json)。
+[完整表 I](../outputs/reports/gdpr33_table1_structure_v2/table_I.md) ·
+[运行清单与计数](../outputs/reports/gdpr33_table1_structure_v2/manifest.json)。
 
 ## PW8 / GDPR33-FIG3-V1：Fig. 3 对齐当前完整提示词结果（2026-11-30）
 
