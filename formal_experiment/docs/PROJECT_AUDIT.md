@@ -18,8 +18,13 @@ Sun 指 Sun et al. (2024) 的本地独立重建，历史名称 Rules-Only 对应
 
 已用同一批 GDPR-33 预测复现截图中的原六要素及 Overall F1。Position 的 P/R/F1
 为 Sun 0.2806/0.3767/0.3216、LLM-SE 0.6392/0.6918/0.6645。补充评价使用完整组
-`111` 的已存输出，新增 API 调用 0 次。Relation 待用户标注 33 条，已生成仅含法规
-原文与既有主体、动作标注的本地填答表。确认后可通过评分脚本的 `--relations` 入口补齐。
+`111` 的已存输出，新增 API 调用 0 次。Sun 作者稿 §5.2.1 使用短语起止跨度判定
+重叠，§3.1 定义 3 的 Rule Record 包含主体—动作映射及动作先后。表 I 保留本地重建
+的 Position 精确边界实测分数，Relation 也按同一参考正常评分，当前待用户逐条填答。
+双击 [Relation 标注程序](../scripts/launch_gdpr33_relation_review.cmd) 可逐条勾选并保存进度。
+程序沿用已生成的本地填答表，填完后由评分脚本的 `--relations` 入口读取。
+[Sun 作者稿对应文字](../../references/papers/extracted/sun_2024_full_text.txt#L167) ·
+[正式发表记录](https://link.springer.com/article/10.1007/s11227-023-05626-0)。
 [表 I](../outputs/reports/gdpr33_table1_structure_v1/position.md) ·
 [清单与计数](../outputs/reports/gdpr33_table1_structure_v1/position.json)。
 
