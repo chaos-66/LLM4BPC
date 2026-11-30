@@ -1,0 +1,58 @@
+{
+  "local_event_sha256": "cde11bafc9d901a8151c78d4b662eb1a7c83e7812e688c0dfb9452c7a7a5282c",
+  "workspace_changed_path_count": 111,
+  "event": {
+    "blocker_codes": [],
+    "command": "python formal_experiment/scripts/record_change.py",
+    "event_type": "experiment_run",
+    "experiment": {
+      "manifests": [
+        "outputs/reports/gdpr33_table1_structure_v1/position.json"
+      ],
+      "method": "sun_rule_only,direct_llm",
+      "result_summary": "Position P/R/F1：Sun 0.2806/0.3767/0.3216，LLM-SE 0.6392/0.6918/0.6645。复现截图原六要素及 Overall F1。Relation 另待用户人工标注。",
+      "run_command": "python -B formal_experiment/scripts/score_gdpr33_table1_structure_v1.py",
+      "run_id": "gdpr33_table1_structure_v1_position",
+      "stage": "stage2",
+      "status": "succeeded"
+    },
+    "final_experiment_ready": true,
+    "git_commit": "041a62445699254ace62fa00d50196e229752a47",
+    "git_dirty": true,
+    "integrity_pass": true,
+    "notes": "固定 GDPR-33 开发集以及冻结 Sun 和完整组 111 的已存输出。Position 按法规和字段一对一匹配原始字符边界。既有标注只读，人工关系待标注表仅存本机。",
+    "purpose": "PW8 / GDPR33-TABLE1-STRUCTURE-V1：表 I 的 Position 离线补充评价",
+    "safety": {
+      "artifacts": "created_no_overwrite",
+      "gold": "audit_read_only",
+      "llm_api": "not_called"
+    },
+    "schema_version": "1.0",
+    "test_command": [
+      "D:\\environment\\Python\\python.exe",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp",
+      "D:\\Paper\\experiment\\LLM4BPC\\formal_experiment\\.tmp\\record-focused-kvcx3cr6\\pytest",
+      "tests/test_gdpr33_table1_structure_v1.py",
+      "tests/test_gdpr33_part2_comparison_v1.py"
+    ],
+    "test_returncode": 0,
+    "test_scope": "focused",
+    "test_source": "fresh_run",
+    "test_summary": "7 passed in 1.06s",
+    "test_targets": [
+      "tests/test_gdpr33_table1_structure_v1.py",
+      "tests/test_gdpr33_part2_comparison_v1.py"
+    ],
+    "timestamp_utc": "2026-11-30T05:23:44.763668+00:00",
+    "warning_codes": [
+      "sun_original_code_unavailable",
+      "review_aids_zh_not_generated",
+      "estg_reconstruction_development_only"
+    ]
+  }
+}

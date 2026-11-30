@@ -14,6 +14,15 @@ Sun 指 Sun et al. (2024) 的本地独立重建，历史名称 Rules-Only 对应
 `sun_rule_only` / B0。以下活动说明按当前名称阅读；冻结报告、源码与历史
 事件保持原字节。本次纯命名调整不改变本页任务状态、结果或实验授权。
 
+## PW8 / GDPR33-TABLE1-STRUCTURE-V1：Position 已评分，Relation 待标注（2026-11-30）
+
+已用同一批 GDPR-33 预测复现截图中的原六要素及 Overall F1。Position 的 P/R/F1
+为 Sun 0.2806/0.3767/0.3216、LLM-SE 0.6392/0.6918/0.6645。补充评价使用完整组
+`111` 的已存输出，新增 API 调用 0 次。Relation 待用户标注 33 条，已生成仅含法规
+原文与既有主体、动作标注的本地填答表。确认后可通过评分脚本的 `--relations` 入口补齐。
+[表 I](../outputs/reports/gdpr33_table1_structure_v1/position.md) ·
+[清单与计数](../outputs/reports/gdpr33_table1_structure_v1/position.json)。
+
 ## PW8 / GDPR33-FIG3-V1：Fig. 3 与当前完整组 111 同步（2026-11-30）
 
 论文 PDF (58) 中 Table II 使用 111（0.5207），Fig. 3 和阈值段仍使用原 prompt
